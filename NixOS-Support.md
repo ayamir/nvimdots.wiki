@@ -112,6 +112,7 @@ You should include the necessary packages for building this dependency, includin
   programs.neovim = {
     # Packages only accessible from neovim
     nvimdots = {
+      # Packages that require `include`, `lib`, `pkgconfig`
       extraDependentPackages = with pkgs; [ icu ];
       # Haskell packages can be easily installed with the `nvimdots` options.
       extraHaskellPackages = hs: with hs; [ ghcup ];
