@@ -58,7 +58,7 @@ Re-login to your shell after executing `nixos-rebuild switch --flake <flake-url>
 ## `dotnet` installation and environment variables
 
 This repository provides `programs.dotnet.dev` to manage `dotnet` installation and environment variables inspired by `programs.java` in `home-manager`.
-See [dotnet/default.nix](https://github.com/misumisumi/nvimdots/blob/nixos-support-using-mason/nixos/dotnet/default.nix) for a list of available options.
+See [dotnet/default.nix](https://github.com/ayamir/nvimdots/blob/main/nixos/dotnet/default.nix) for a list of available options.
 
 ```nix
 programs.dotnet.dev = {
@@ -71,7 +71,7 @@ programs.dotnet.dev = {
 
 ## Customize your experience (Available Options)
 
-Have a look at [default.nix (selection)](https://github.com/misumisumi/nvimdots/blob/36d0b3d920f6e4e5397646ddb522f8c8aa43af93/nixos/neovim/default.nix#L11C1-L135C5) for more information.
+Have a look at [default.nix (selection)](https://github.com/ayamir/nvimdots/blob/3a51040490d56ad9f3272728b92cd72b88540ffd/nixos/neovim/default.nix#L11-L63) for more information.
 
 ## FAQ (Frequently Asked Questions)
 ### `mason.nvim` cannot build some of the packages or execute those installed binaries
