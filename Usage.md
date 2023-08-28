@@ -74,6 +74,106 @@ init.lua
 
 ## How to customize
 
+### About override settings
+
+**Note**: The discussion in [#888](https://github.com/ayamir/nvimdots/issues/888), [#972](https://github.com/ayamir/nvimdots/issues/972), [#973](https://github.com/ayamir/nvimdots/pull/973) may be helpful
+
+- A custom merge function honors user preferences.
+- Replaces the value if the key exists in the table.
+- Add the key and value if the key does not exist in the table.
+- If the existing table value is a nested table, it behaves as follows:
+
+  - If the user gives a table,
+    - Add values if the nested table is a list.
+    - Update value or add key and value if nested table is a dictionary
+  - If the user gave a function,
+    - It completely replaces nested tables.
+
+For example:  
+The default setting is:
+
+```lua
+settings["lsp_deps"] = {
+	"bashls",
+	"clangd",
+	"html",
+	"jsonls",
+	"lua_ls",
+	"pylsp",
+}
+```
+
+We can change the settings as follows. (use `extend_config()`)
+
+- Merge setting
+
+```lua
+settings["lsp_deps"] = {
+	"zls", -- zig lsp
+}
+-- Return:
+-- {
+-- "bashls",
+-- "clangd",
+-- "html",
+-- "jsonls",
+-- "lua_ls",
+-- "pylsp",
+--  "zls"
+-- }
+```
+
+- Override
+
+```lua
+settings["lsp_deps"] = function(default)
+	return {
+		default[5], -- "lua_ls"
+		default[6], -- "pylsp"
+		"zls", -- zig lsp
+	}
+end
+-- default:
+-- {
+-- "bashls",
+-- "clangd",
+-- "html",
+-- "jsonls",
+-- "lua_ls",
+-- "pylsp",
+-- }
+
+-- Return:
+-- {
+-- "lua_ls",
+-- "pylsp",
+-- "zls"
+-- }
+```
+
+`load_plugin()` will have `default` as the whole configuration.
+That is, as follows.
+
+```lua
+-- Override bufferline
+return function(default)
+  return {
+		options = {
+			number = nil,
+			...
+			color_icons = default.options.color_icons, -- reference default opt
+    }
+  }
+end
+-- default:
+-- options = {
+--   number = nil,
+--   modified_icon = icons.ui.Modified,
+--   buffer_close_icon = icons.ui.Close,
+--   ...
+--}
+```
+
 ### Modify plugin setting
 
 1. Check whether the plugin is written in `lua` or not.
@@ -85,19 +185,6 @@ init.lua
    - Return a table when replacing some items in `lua/modules/configs/<scope>/<plugin-name>.lua`.
 
    - Return a function if you want to completely replace the setting in `lua/modules/configs/<scope>/<plugin-name>.lua`.
-
-     **Note** About override settings
-
-     - A custom merge function honors user preferences.
-     - Replaces the value if the key exists in the table.
-     - Add the key and value if the key does not exist in the table.
-     - If the existing table value is a nested table, it behaves as follows:
-
-       - If the user gives a table,
-         - Add values if the nested table is a list.
-         - Update value or add key and value if nested table is a dictionary
-       - If the user gave a function,
-         - It completely replaces nested tables.
 
 4. If your plugin is written in `vimscript`, override it with _(See below for an example)_
 
