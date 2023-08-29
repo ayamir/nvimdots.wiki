@@ -43,6 +43,19 @@ Other GNU/Linux distros and macOS also need packages listed above, please ensure
 
 It's so appreciated that you can edit this wiki and add your distro's installation guide!
 
+## Required packages installation for MacOS (tested on Apple M2)
+brew install git lazygit zoxide ripgrep sqlite fd yarn nvm make unzip neovim
+# Noted that installing sqlite may require to manually modify the .zshrc file (follow the instruction shown with brew when installing)
+nvm install 18
+nvm use 18
+rustup toolchain install stable # nightly is not yet tested
+
+# install the required fonts
+p10k configure # this can only be used with iterm2
+# If you are not using iterm2, you can simply download the fonts in this website
+# https://github.com/romkatv/powerlevel10k#meslo-nerd-font-patched-for-powerlevel10k
+# in section, Manual font installation
+
 ### Optional packages
 Some languages require _parser generator_ support from the `tree-sitter` executable _(that is, `:TSInstallFromGrammar`)_. You should install the executable using your preferred package manager.
 
