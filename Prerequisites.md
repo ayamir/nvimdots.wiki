@@ -40,7 +40,7 @@ rustup toolchain install nightly # or stable
 ```
 
 ## Required packages installation for ubuntu 22.04
-```
+```shell
 sudo apt install git unzip make gcc g++ clang libsqlite3-dev zoxide ripgrep fd-find yarn lldb python3-pip  python3-venv
 # lazygit
 LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
