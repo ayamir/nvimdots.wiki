@@ -39,6 +39,22 @@ paru -S rustup
 rustup toolchain install nightly # or stable
 ```
 
+## Required packages installation for ubuntu 22.04
+```
+sudo apt install git unzip make gcc g++ clang libsqlite3-dev zoxide ripgrep fd-find yarn lldb python3-pip  python3-venv
+# lazygit
+LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
+curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
+tar xf lazygit.tar.gz lazygit
+sudo install lazygit /usr/local/bin
+# nvm
+curl https://raw.githubusercontent.com/creationix/nvm/master/install.sh | bash
+nvm install 18
+nvm use 18
+# cargo/rustc required by sniprun and rustfmt
+curl https://sh.rustup.rs -sSf | sh
+```
+
 Other GNU/Linux distros and macOS also need packages listed above, please ensure you installed all of them before you use this config.
 
 It's so appreciated that you can edit this wiki and add your distro's installation guide!
