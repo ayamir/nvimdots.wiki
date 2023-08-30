@@ -55,7 +55,7 @@ nvm use 18
 curl https://sh.rustup.rs -sSf | sh
 ```
 
-Other GNU/Linux distros and macOS also need packages listed above, please ensure you installed all of them before you use this config.
+Other GNU/Linux distros also need the packages listed above, please ensure you installed all of them before you use this config.
 
 It's so appreciated that you can edit this wiki and add your distro's installation guide!
 
