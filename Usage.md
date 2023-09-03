@@ -334,7 +334,6 @@ And `load_plugin` would instead do: `require("specs").setup({opts})`
 ```lua
 return false
 ```
-Nothing will happen then.
 
 - I want to add a new plugin:
 
