@@ -6,22 +6,26 @@ All commonly used entries have been implemented in [settings.lua](https://github
 
 ## Structure
 
-`init.lua` is the kernel config file. It requires configuration in `lua`
+`init.lua` is the config root. It requires configurations inside the `lua`
 directory.
 
 - `lua` directory contains 4 parts.
 
-  - `core` directory contains base configuration of neovim.
+  - `core` directory contains base configuration for neovim.
 
-  - `keymap` directory contains keybindings of plugins.
+  - `keymap` directory contains keybindings for plugins.
 
   - `modules` directory contains three main subfolders.
 
-    - `plugins/{scope}.lua` contains plugins within the scope.
+    - `plugins/{scope}.lua` contains plugins within the corresponding scope. See below for details.
 
-    - `configs/{scope}/ ` directory contains plugin settings according to the scope.
+    - `configs/{scope}/` directory contains plugin settings according to the given scope.
 
     - `utils/icons.lua` contains icons used for plugin settings. See below for details.
+
+    - `utils/dap.lua` contains several most commonly used functions for DAP config files.
+
+    - `utils/keymap.lua` contains auxiliary functions for key remaps. This is not designed to be used directly.
 
     - `utils/init.lua` contains utility functions used by plugins. See below for details.
 
@@ -38,18 +42,18 @@ directory.
 
   - `user` directory contains user custom configs.
 
-    - `plugins/{scope}.lua` contains user-added plugins within the scope.
-    - `configs/{plugin-name}.lua` contains default plugin override settings according to the plugin name.
+    - `plugins/{scope}.lua` contains user-added (custom) plugins within the corresponding scope.
+    - `configs/{plugin-name}.lua` contains default plugin overrides using the plugin's base config filename.
     - `configs/{scope}/` directory contains user-added plugin settings according to the scope.
       - `dap-clients/` directory contains the settings of DAP clients.
       - `lsp-servers/` directory contains the settings of LSP servers.
 
-    - `keymap/` directory contains custom keybindings of plugins.
+    - `keymap/` directory contains custom keybindings.
     - `event.lua` contains custom user events.
-    - `options.lua` contains override vanilla `nvim` options.
-    - `settings.lua` contains override settings.
+    - `options.lua` contains vanilla `nvim`'s option overrides.
+    - `settings.lua` contains settings overrides.
 
-- The `modules` directory default file tree is as follows:
+- The `modules` directory's default (or base) file tree is as follows:
 
 ```console
 init.lua
@@ -68,29 +72,30 @@ init.lua
            │   ├── tool/
            │   └── ui/
            └── utils/
+               ├── dap.lua
                ├── icons.lua
+               ├── keymap.lua
                └── init.lua
 ```
 
-## How to customize
+## How to customize according to your preferences
 
-### About override settings
+### About user overrides (settings, options, events, etc.)
 
-**Note**: The discussion in [#888](https://github.com/ayamir/nvimdots/issues/888), [#972](https://github.com/ayamir/nvimdots/issues/972), [#973](https://github.com/ayamir/nvimdots/pull/973) may be helpful
+> **Note**: The discussions in [#888](https://github.com/ayamir/nvimdots/issues/888), [#972](https://github.com/ayamir/nvimdots/issues/972), and [#973](https://github.com/ayamir/nvimdots/pull/973) may be useful if you want to know more implementation details.
 
-- A custom merge function honors user preferences.
-- Replaces the value if the key exists in the table.
-- Add the key and value if the key does not exist in the table.
-- If the existing table value is a nested table, it behaves as follows:
+Generally speaking, we have a custom loader for user configs that honors your preferences (which means it'll either _merge with_ or _overwrite_ the base configs). It has the following characteristics:
+- It always replaces a value if the corresponding key exists in the base table to be merged with.
+- It always appends the (key, value) pair if the key does not exist in the table.
+- If the existing table is a nested table, it behaves as follows:
 
-  - If the user gives a table,
-    - Add values if the nested table is a list.
-    - Update value or add key and value if nested table is a dictionary
-  - If the user gave a function,
-    - It completely replaces nested tables.
+  - If the user provides a table,
+    - It always appends the given values (and ignores the keys) if the nested table is a list;
+    - It always updates the corresponding value or appends the (key, value) pair if the nested table is a dictionary
+  - If the user provides a function,
+    - It completely replaces the target table, no matter it's nested or not.
 
-For example:  
-The default setting is:
+For example, if the default setting for `lsp_deps` is:
 
 ```lua
 settings["lsp_deps"] = {
@@ -103,98 +108,87 @@ settings["lsp_deps"] = {
 }
 ```
 
-We can change the settings as follows. (use `extend_config()`)
+You may tweak the configs as follows (via `user/settings.lua`):
 
-- Merge setting
+- To merge the entries
 
 ```lua
 settings["lsp_deps"] = {
 	"zls", -- zig lsp
 }
--- Return:
--- {
--- "bashls",
--- "clangd",
--- "html",
--- "jsonls",
--- "lua_ls",
--- "pylsp",
---  "zls"
--- }
+--[[
+Would result in:
+  {
+    "bashls",
+    "clangd",
+    "html",
+    "jsonls",
+    "lua_ls",
+    "pylsp",
+    "zls"
+  }
+--]]
 ```
 
-- Override
+- To overwite the entries
 
 ```lua
-settings["lsp_deps"] = function(default)
+settings["lsp_deps"] = function(defaults)
 	return {
-		default[5], -- "lua_ls"
-		default[6], -- "pylsp"
+		defaults[5], -- "lua_ls"
+		defaults[6], -- "pylsp"
 		"zls", -- zig lsp
 	}
 end
--- default:
--- {
--- "bashls",
--- "clangd",
--- "html",
--- "jsonls",
--- "lua_ls",
--- "pylsp",
--- }
-
--- Return:
--- {
--- "lua_ls",
--- "pylsp",
--- "zls"
--- }
+--[[
+Would result in:
+  {
+    "lua_ls",
+    "pylsp",
+    "zls"
+  }
+--]]
 ```
 
-`load_plugin()` will have `default` as the whole configuration.
-That is, as follows.
+Note that the underlying implementation (`load_plugin()`) always provides the `defaults` table as the first argument passed to your function.
+That is:
 
 ```lua
--- Override bufferline
-return function(default)
-  return {
-		options = {
-			number = nil,
-			...
-			color_icons = default.options.color_icons, -- reference default opt
-    }
-  }
+-- Tweak bufferline.lua via user/configs/bufferline.lua
+return function(defaults)
+	 return {
+	 	 options = {
+	 	 	 number = nil,
+			-- Other configs...
+	 	 	 color_icons = defaults.options.color_icons, -- reference to the base config
+		}
+	}
 end
--- default:
--- options = {
---   number = nil,
---   modified_icon = icons.ui.Modified,
---   buffer_close_icon = icons.ui.Close,
---   ...
---}
 ```
 
-### Modify plugin setting
+### Steps to modify plugin configs
 
 1. Check whether the plugin is written in `lua` or not.
 
-2. Add a new entry in `user/configs/<plugin-name>.lua`
+2. Add a new entry in `user/configs/<plugin-name>.lua`. Note that the file must have the same name as the parent spec defined in `user/config`.
 
-3. If your plugin is written in `lua`, override it with _(See below for an example)_
+3. If your plugin is written in `lua`, override it via: _(See below for an example)_
 
-   - Return a table when replacing some items in `lua/modules/configs/<scope>/<plugin-name>.lua`.
+   - Returning a table if you just want to replace _some_ base configs defined in `modules/configs/<scope>/<plugin-name>.lua`.
 
-   - Return a function if you want to completely replace the setting in `lua/modules/configs/<scope>/<plugin-name>.lua`.
+   - Returning a function if you want to _completely_ replace the base config defined in `modules/configs/<scope>/<plugin-name>.lua`.
 
-4. If your plugin is written in `vimscript`, override it with _(See below for an example)_
+   - Returning `false` if you don't want to call the `setup` function (that is, you want to use the default options of the plugin).
 
-- Return a function containing `vim.g.<options> = foobar`.
+4. If your plugin is written in `Vimscript`, override it via: _(See below for an example)_
 
-Here is an example (If the plugin is made by `lua`):
+- Returning a function containing sequences of `vim.g.<options> = foobar`.
 
-- `lua/user/configs/telesccope.lua`
+Here is an example (If the plugin is written in `lua`):
 
-  - Update value or add key and value by `return` a table.
+- `user/configs/telescope.lua`
+
+  - Update value or add (key, value) pair by `return`ing a table.
 
   ```lua
   return {
@@ -208,7 +202,7 @@ Here is an example (If the plugin is made by `lua`):
   }
   ```
 
-  - Full replacement of values by `return` a function
+  - Full replacement of defaults by `return`ing a function
 
   ```lua
   return {
@@ -224,9 +218,9 @@ Here is an example (If the plugin is made by `lua`):
   }
   ```
 
-Here is an example (If the plugin is made by `VimScript`):
+Another example (If the plugin is written in `VimScript`):
 
-- `lua/user/configs/telesccope.lua`
+- `user/configs/vim-go.lua`
 
 ```lua
 return function()
@@ -234,10 +228,10 @@ return function()
 end
 ```
 
-### Add a new plugin
+### Setps to add a new plugin
 
 1. Make a sub-directory called `<scope>` under `user/configs` and a file called `<scope>.lua` under `plugins/`. `<scope>.lua` should contain the following initial content:
-   **Note** Here we adopt a structure similar to `lua/modules/configs` for user configuration
+> **Note:** Here we adopt a structure similar to `lua/modules/configs` for user configuration
 
 ```lua
 local custom = {}
@@ -253,7 +247,7 @@ return custom
 
 Here is an example:
 
-- `lua/user/plugins/editor.lua`
+- `user/plugins/editor.lua`
 
 ```lua
 local custom = {}
@@ -261,13 +255,13 @@ local custom = {}
 custom["folke/todo-comments.nvim"] = {
 	lazy = true,
 	event = "BufRead",
-	config = require("user.configs.editor.todo-comments"), -- Require that config
+	config = require("configs.editor.todo-comments"), -- Require that config
 }
 
 return custom
 ```
 
-- `lua/user/configs/editor/todo-comments.lua`
+- `user/configs/editor/todo-comments.lua`
 
 ```lua
 return function() -- This file MUST return a function accepting no parameter and has no return value
@@ -275,20 +269,110 @@ return function() -- This file MUST return a function accepting no parameter and
 end
 ```
 
+### Full Example
+Let's apply the above steps to an actual situation:
+
+- I want to modify the settings of `specs.nvim` (`modules/configs/ui/specs.lua`):
+
+We have the base spec ([`specs.lua`](https://github.com/ayamir/nvimdots/blob/f8103f07c4b9260a0cb4e507666f9ff248038dca/lua/modules/configs/ui/specs.lua)) as follows:
+```lua
+return function()
+	require("modules.utils").load_plugin("specs", {
+		show_jumps = true,
+		min_jump = 10,
+		popup = {
+			delay_ms = 0, -- delay before popup displays
+			inc_ms = 10, -- time increments used for fade/resize effects
+			blend = 10, -- starting blend, between 0-100 (fully transparent), see :h winblend
+			width = 10,
+			winhl = "PmenuSbar",
+			fader = require("specs").pulse_fader,
+			resizer = require("specs").shrink_resizer,
+		},
+		ignore_filetypes = {},
+		ignore_buftypes = { nofile = true },
+	})
+end
+```
+
+1. Create `user/config/specs.lua`;
+
+2.1. **I want to set `popup.delay_ms` to 20**:
+```lua
+-- Other configs... (new autocmds, usercmds, etc.)
+
+return {
+	popup = {
+		delay_ms = 20,
+	}
+}
+```
+`load_plugin` will merge this spec with the parent spec, and then call `require("specs").setup({final_spec})`
+
+2.2. **I want to customize this plugin myself**:
+```lua
+return function(defaults) -- This is the parent spec in case you want to have some references
+	-- Other configs... (new autocmds, usercmds, etc.)
+
+	defaults.show_jumps = true
+	-- OR (complete replacement) --
+	defaults = { show_jumps = true }
+
+	-- And finally... --
+	return defaults
+end
+
+-- OR You may just do --
+
+return function()
+	return { show_jumps = true }
+end
+```
+And `load_plugin` would instead do: `require("specs").setup({opts})`
+
+2.3 **I want to use the plugin's default options**:
+```lua
+return false
+```
+Nothing will happen then.
+
+- I want to add a new plugin:
+
+Adding a plugin is as simple as adding the plugin spec to one of the files under `user/plugins/*.lua`. You can create as many files there as you want.
+
+You can structure your lua/plugins folder with a file per plugin, or a separate file containing all the plugin specs for some functionality. Example:
+```lua
+return {
+	-- add symbols-outline
+	["simrat39/symbols-outline.nvim"] = {
+	 	 lazy = true,
+	 	 cmd = "SymbolsOutline",
+	 	 opts = {
+			-- add your options that should be passed to the setup() function here
+	 	 	 position = "right",
+		},
+		-- OR --
+	 	config = function()
+			-- setup the plugin urself
+	 	 end
+		-- OR --
+	 	config = require("configs.symbolsoutline") -- This works as well
+	},
+}
+```
+
 _(If you need help, feel free to open an issue.)_
 
-### Remove a plugin
+### Setps to remove a plugin
 
-1. Add `settings["disabled_plugins"]` to `lua/user/settings.lua`.
-
-2. Enter the name of the plugin you want to remove.
+1. Add the plugin's full (repo) name to `settings["disabled_plugins"]` inside `user/settings.lua`.
 
 Here is an example:
 
 - `lua/settings.lua`
 
 ```lua
--- Disable the two plugins
+-- Disable the following two plugins
 settings["disabled_plugins"] = {
 	"karb94/neoscroll.nvim",
 	"dstein64/nvim-scrollview",
@@ -297,13 +381,13 @@ settings["disabled_plugins"] = {
 
 ### Modify Keymaps
 
-- For vanilla `nvim` keymap
+- For vanilla `nvim` keymaps
 
-  Modify `lua/user/keymap/core.lua`
+  Modify `user/keymap/core.lua`
 
-- For specific plugin's keymap
+- For specific plugin's keymaps
 
-  Modify `lua/user/keymap/<scope>.lua`
+  Modify `user/keymap/<scope>.lua`
 
 - Command breakdown
 
@@ -314,11 +398,11 @@ settings["disabled_plugins"] = {
      └──── map_mode          └── map_content                └── special (can be chained)
   ```
 
-- Set the value to empty or `false` to remove the default keymap
+- Set the value to empty or `false` to remove the base keymap.
 
 Here is an example
 
-- `lua/user/keymap/ui.lua`
+- `user/keymap/ui.lua`
 
 ```lua
 local bind = require("keymap.bind")
@@ -344,17 +428,17 @@ return {
 
 - Add/remove Language Server Protocol (LSP) servers
 
-  Modify `lua/user/settings` -> `settings[lsp_deps]`, users can find available sources [here](https://github.com/neovim/nvim-lspconfig/tree/master/lua/lspconfig/server_configurations). Then add a server config file in `lua/user/configs/lsp-servers`, see `lua/modules/configs/completions/servers/` for how to configure servers, users can take other server's config file as a reference. Restart `nvim` to install the new LSP servers.
+  Modify `user/settings` -> `settings[lsp_deps]`, you can find available sources [here](https://github.com/neovim/nvim-lspconfig/tree/master/lua/lspconfig/server_configurations). Then add a server config file in `user/configs/lsp-servers`, see `lua/modules/configs/completions/servers/` for how to configure servers, you can take other server's config file as a reference. Restart `nvim` to install the new LSP servers.
 
-  **Note**: Some LSPs are already being shipped when installing the runtime packages. Like `dartls` is being shipped when installing `dart` runtime, so users won't see those LSPs when calling `:Mason`, see #525.
+  **Note**: Some LSPs are already being shipped when installing the runtime packages. Like `dartls` is being shipped when installing `dart` runtime, so users won't see those LSPs when calling `:Mason`, see [#525](https://github.com/ayamir/nvimdots/pull/525).
 
 - Add/remove linters and formatters
 
-  Modify `lua/user/settings` -> `settings[null_ls_deps]`, users can find available sources [here](https://github.com/jose-elias-alvarez/null-ls.nvim/tree/main/lua/null-ls/builtins). If users want to change the behavior of a specific `null-ls` source, set the extra arguments in `lua/user/configs/null-ls.lua` -> `sources` table. _(See below for an example)_ Restart `nvim` to install the new `null-ls` sources.
+  Modify `user/settings` -> `settings[null_ls_deps]`, you can find available sources [here](https://github.com/jose-elias-alvarez/null-ls.nvim/tree/main/lua/null-ls/builtins). If you want to change the behavior of a specific `null-ls` source, set the extra arguments in `user/configs/null-ls.lua` -> `sources` table. _(See below for an example)_ Restart `nvim` to install the new `null-ls` sources.
 
 Here is an example
 
-- `lua/user/configs/null-ls.lua`
+- `user/configs/null-ls.lua`
 
 ```lua
 local null_ls = require("null-ls")
@@ -370,37 +454,37 @@ return {
 }
 ```
 
-**Note**: Some linters and formatters are already being shipped when installing the runtime packages. For example, `dart_format` is being shipped when installing `dart` runtime, so users won't see those formatters when calling `:Mason`. Just set `dart_format`, for example, in the `settings[null_ls_deps]` table, and `mason-null-ls` will set it up for you, see #525 for more.
+**Note**: Some linters and formatters are already being shipped when installing the runtime packages. For example, `dart_format` is being shipped when installing `dart` runtime, so users won't see those formatters when calling `:Mason`. Just set `dart_format`, for example, in the `settings[null_ls_deps]` table, and `mason-null-ls` will set it up for you, see [#525](https://github.com/ayamir/nvimdots/pull/525) for more.
 
 - Change Formatter's global behavior
 
   - Disable formatting on certain filetype
 
-    Modify `lua/user/settings` -> `settings[formatter_block_list]`.
+    Modify `user/settings` -> `settings[formatter_block_list]`.
 
   - Disable formatting ability on certain LSP server
 
-    Modify `lua/user/settings` -> `settings[server_formatting_block_list]`.
+    Modify `user/settings` -> `settings[server_formatting_block_list]`.
 
 - Changes in LSP server and Linter behavior
 
-  - Create and edit `lua/user/configs/lsp-servers/<server-name>.lua`.
+  - Create and edit `user/configs/lsp-servers/<server-name>.lua`.
   - See `lua/modules/configs/completions/servers/`.
 
-### Modify Dap
+### Modify DAP Clients
 
 - Add/remove Debug Adapter Protocol (DAP) clients
-  Modify `lua/user/settings` -> `settings[dap_deps]`, users can find available sources [here](https://github.com/jay-babu/mason-nvim-dap.nvim/blob/main/lua/mason-nvim-dap/mappings/source.lua). Then add a client config file in `lua/user/configs/dap-clients`, see `lua/modules/configs/tool/dap/clients/` for how to configure dap clients, users can take other client config files as a reference. Restart `nvim` to install the new DAP clients.
+  Modify `user/settings` -> `settings[dap_deps]`, you can find available sources [here](https://github.com/jay-babu/mason-nvim-dap.nvim/blob/main/lua/mason-nvim-dap/mappings/source.lua). Then add a client config file in `user/configs/dap-clients`, see `lua/modules/configs/tool/dap/clients/` for how to configure dap clients, you can take other client config files as a reference. Restart `nvim` to install the new DAP clients.
 
 ### Modify event defined by `autocmd`
 
-- Modify `lua/user/event.lua`
+- Modify `user/event.lua`
 
-- See `lua/core/events.lua` for the key.
+- See `lua/core/events.lua` for the avalilable keys.
 
 Here is an example
 
-- `lua/user/events.lua`
+- `user/events.lua`
 
 ```lua
 local definitions = {
@@ -415,13 +499,13 @@ return definitions
 
 ### Modify vanilla `nvim` options
 
-- Modify `lua/user/options.lua`
+- Modify `user/options.lua`
 
 - Global options are listed directly.
 
 Here is an example
 
-- `lua/user/options.lua`
+- `user/options.lua`
 
 ```lua
 vim.g.editorconfig = 0
@@ -434,13 +518,13 @@ return options
 
 ### Modify settings
 
-- Modify `lua/user/settings.lua`.
+- Modify `user/settings.lua`.
 
 - See `lua/core/settings.lua` for the keys and corresponding valid values.
 
 Here is an example
 
-- `lua/user/settings.lua`
+- `user/settings.lua`
 
 ```lua
 local settings = {}
@@ -455,7 +539,7 @@ return settings
 
 ### Switch `colorscheme`
 
-- Modify the value of `colorscheme` in `lua/user/settings.lua`.
+- Modify the value of `colorscheme` in `user/settings.lua`.
 
 ```lua
 -- Set colorscheme to catppuccin-latte for example
@@ -686,33 +770,6 @@ require("catppuccin").setup {
 		macchiato = {},
 		mocha = {},
 	}
-}
-```
-
-#### Customizing auto-compile Hook
-
-##### Available Compile Commands
-
-```vim
-:CatppuccinCompile " Create/update the compile file
-```
-
-Catppuccin also provides the following function to work with the catppuccin compiler:
-
-```lua
-require('catppuccin').compile() -- Create/update the compile files
-```
-
-##### Post-install/update hooks
-
-- You may add `:CatppuccinCompile` to post-install/update hooks [here](https://github.com/ayamir/nvimdots/blob/bf80e8eb74d8132642fd36dd7e30a4ebec492226/lua/modules/plugins/ui.lua#L13-L17), like so:
-
-```lua
-ui["catppuccin/nvim"] = {
-	lazy = false,
-	name = "catppuccin",
-	config = require("ui.catppuccin"),
-	build = ":CatppuccinCompile"
 }
 ```
 
