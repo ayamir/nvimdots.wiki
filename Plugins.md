@@ -321,7 +321,7 @@ CursorHoldI [color="0.590 0.273 1.000"];
 	- **[nvim-treesitter/nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects)**: move between textobjects  
 	- **[p00f/nvim-ts-rainbow](https://github.com/p00f/nvim-ts-rainbow)**: rainbow brackets  
 	- **[JoosepAlviste/nvim-ts-context-commentstring](https://github.com/JoosepAlviste/nvim-ts-context-commentstring)**: context-based comment  
-	- **[mfussenegger/nvim-ts-hint-textobject](https://github.com/mfussenegger/nvim-ts-hint-textobject)**: select textobject like `hop.nvim`  
+	- **[mfussenegger/nvim-treehopper](https://github.com/mfussenegger/nvim-treehopper)**: select textobject like `hop.nvim`  
 	- **[andymass/vim-matchup](https://github.com/andymass/vim-matchup)**: better matchup for `%`  
 	- **[windwp/nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag)**: faster `vim-closetag`  
 	- **[NvChad/nvim-colorizer.lua](https://github.com/norcalli/nvim-colorizer.lua)**: display detected color  
