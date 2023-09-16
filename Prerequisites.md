@@ -11,7 +11,7 @@ Host github.com
     IdentityFile ~/.ssh/id_rsa.pub # your SSH public key file
 ```
 
-## Required packages installation for archlinux
+## Required packages installation for ArchLinux
 
 ```shell
 # lazygit required by tui git operations
@@ -39,7 +39,7 @@ paru -S rustup
 rustup toolchain install nightly # or stable
 ```
 
-## Required packages installation for ubuntu 22.04
+## Required packages installation for Ubuntu 22.04
 ```shell
 sudo apt install git unzip make gcc g++ clang libsqlite3-dev zoxide ripgrep fd-find yarn lldb python3-pip  python3-venv
 # lazygit
