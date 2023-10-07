@@ -228,7 +228,7 @@ return function()
 end
 ```
 
-### Setps to add a new plugin
+### Steps to add a new plugin
 
 1. Make a sub-directory called `<scope>` under `user/configs` and a file called `<scope>.lua` under `plugins/`. `<scope>.lua` should contain the following initial content:
 > **Note:** Here we adopt a structure similar to `lua/modules/configs` for user configuration
@@ -255,7 +255,7 @@ local custom = {}
 custom["folke/todo-comments.nvim"] = {
 	lazy = true,
 	event = "BufRead",
-	config = require("configs.editor.todo-comments"), -- Require that config
+	config = require("user.configs.editor.todo-comments"), -- Require that config
 }
 
 return custom
