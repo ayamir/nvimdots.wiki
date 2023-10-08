@@ -81,8 +81,9 @@ init.lua
 ## How to customize according to your preferences
 
 ### About user overrides (settings, options, events, etc.)
-
-> **Note**: The discussions in [#888](https://github.com/ayamir/nvimdots/issues/888), [#972](https://github.com/ayamir/nvimdots/issues/972), and [#973](https://github.com/ayamir/nvimdots/pull/973) may be useful if you want to know more implementation details.
+> **Note:**
+> - `lua/user` is [in the search path of `require`](https://github.com/ayamir/nvimdots/blob/2b84dbb109eda37030104739841b067239222ca3/lua/core/pack.lua#L26-L34). So for example, instead of requiring `user.configs.editor` you should use `configs.editor` instead.
+> - The discussions in [#888](https://github.com/ayamir/nvimdots/issues/888), [#972](https://github.com/ayamir/nvimdots/issues/972), and [#973](https://github.com/ayamir/nvimdots/pull/973) may be useful if you want to know more implementation details.
 
 Generally speaking, we have a custom loader for user configs that honors your preferences (which means it'll either _merge with_ or _overwrite_ the base configs). It has the following characteristics:
 - It always replaces a value if the corresponding key exists in the base table to be merged with.
@@ -255,7 +256,7 @@ local custom = {}
 custom["folke/todo-comments.nvim"] = {
 	lazy = true,
 	event = "BufRead",
-	config = require("user.configs.editor.todo-comments"), -- Require that config
+	config = require("configs.editor.todo-comments"), -- Require that config
 }
 
 return custom
