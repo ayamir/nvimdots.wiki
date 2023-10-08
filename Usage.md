@@ -362,7 +362,7 @@ return {
 
 _(If you need help, feel free to open an issue.)_
 
-### Setps to remove a plugin
+### Steps to remove a plugin
 
 1. Add the plugin's full (repo) name to `settings["disabled_plugins"]` inside `user/settings.lua`.
 
