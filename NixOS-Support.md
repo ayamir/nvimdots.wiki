@@ -183,6 +183,6 @@ end
 ### Something is wrong with the plugin
 
 NixOS (home-manager) creates a symbolic link to a read-only file, so `lazy.nvim` cannot write to the file and cannot manage packages.
-This implementation avoids linking `lazy-lock.json`.   
-Therefore, it is possible that a package newer than `lazy-lock.json` managed by `ayamir/nvimdots` has been installed, and that it does not work because a breaking change has been made in that package.  
-Copy `lazy-lock.json` from `ayamir/nvimdots` to `XDG_CONFIG_HOME/nvim` and start `neovim` again to check if it works.
+This implementation avoids linking `lazy-lock.json`.     
+Therefore, it is possible that a package newer than `lazy-lock.json` managed by `ayamir/nvimdots` has been installed, and that it does not work because a breaking change has been made in that package.    
+Copy `lazy-lock.json` from `ayamir/nvimdots` to `XDG_CONFIG_HOME/nvim` and start `neovim` again to check if it works.    
