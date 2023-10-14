@@ -19,7 +19,6 @@ Host github.com
 # lazygit required by tui git operations
 # ripgrep required by telescope word search engine
 # zoxide required by telescope-zoxide
-# sqlite required by telescope-frecency
 # fd required by telescope file search engine
 # yarn required by markdown preview
 # ttf-jetbrains-mono-nerd required by devicons and neovide font
@@ -29,7 +28,7 @@ Host github.com
 # unzip required by mason
 # neovim version >= 0.7
 # python-pynvim for neovim python module
-paru -S git lazygit zoxide ripgrep sqlite fd yarn ttf-jetbrains-mono-nerd lldb nvm make unzip neovim python-pynvim
+paru -S git lazygit zoxide ripgrep fd yarn ttf-jetbrains-mono-nerd lldb nvm make unzip neovim python-pynvim
 
 # nodejs required by copilot.lua
 # node version must > 16.x (18 for example)
@@ -43,7 +42,7 @@ rustup toolchain install nightly # or stable
 
 ## Required packages installation for Ubuntu 22.04
 ```shell
-sudo apt install git unzip make gcc g++ clang libsqlite3-dev zoxide ripgrep fd-find yarn lldb python3-pip  python3-venv
+sudo apt install git unzip make gcc g++ clang zoxide ripgrep fd-find yarn lldb python3-pip  python3-venv
 # lazygit
 LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
 curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
