@@ -62,7 +62,7 @@ It's so appreciated that you can edit this wiki and add your distro's installati
 
 ## Required packages installation for MacOS (tested on Apple M2)
 ```shell
-brew install git lazygit zoxide ripgrep sqlite fd yarn nvm make unzip neovim
+brew install git lazygit zoxide ripgrep fd yarn nvm make unzip neovim
 # Noted that installing sqlite may require to manually modify the .zshrc file (follow the instruction shown with brew when installing)
 nvm install 18
 nvm use 18
