@@ -1,7 +1,7 @@
 ## Internal relationship
 The plugins' dependency tree is as follows _(click to enlarge)_:
 
-[![dep-diag](https://github.com/ayamir/nvimdots/assets/50296129/cf74b405-1d7c-493b-a064-31dc529a82be)](https://github.com/ayamir/nvimdots/assets/50296129/cf74b405-1d7c-493b-a064-31dc529a82be)
+[![dep-diag](https://github.com/ayamir/nvimdots/assets/50296129/252a55af-35ae-4f8b-aee7-e6d88adf31d3)](https://github.com/ayamir/nvimdots/assets/50296129/252a55af-35ae-4f8b-aee7-e6d88adf31d3)
 
 - Legend:
 
@@ -152,7 +152,6 @@ digraph plugins_load_seq {
 	"plenary.nvim" -> "telescope.nvim" [color="0.649 0.701 0.701" style="dashed"];
 	"telescope.nvim" -> "telescope-fzf-native.nvim" [color="0.649 0.701 0.701"];
 	"telescope-fzf-native.nvim" -> "telescope-frecency.nvim" [color="0.649 0.701 0.701"];
-	"sqlite.lua" -> "telescope-frecency.nvim" [color="0.649 0.701 0.701" style="dashed"];
 	"telescope-frecency.nvim" -> "telescope-zoxide" [color="0.649 0.701 0.701"];
 	"telescope-zoxide" -> "telescope-live-grep-args.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "sniprun" [color="0.649 0.701 0.701"];
@@ -238,7 +237,6 @@ start [color="0.650 0.200 1.000"];
 "suda.vim" [color="0.650 0.200 1.000"];
 "telescope-fzf-native.nvim" [color="0.650 0.200 1.000"];
 "telescope-frecency.nvim" [color="0.650 0.200 1.000"];
-"sqlite.lua" [color="0.650 0.200 1.000"];
 "telescope-zoxide" [color="0.650 0.200 1.000"];
 "telescope-live-grep-args.nvim" [color="0.650 0.200 1.000"];
 "sniprun" [color="0.650 0.200 1.000"];
@@ -354,7 +352,6 @@ CursorHoldI [color="0.590 0.273 1.000"];
 	- **[ahmedkhalf/project.nvim](https://github.com/ahmedkhalf/project.nvim)**: manage projects  
 	- **[nvim-telescope/telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim)**: `fzf` search  
 	- **[nvim-telescope/telescope-frecency.nvim](https://github.com/nvim-telescope/telescope-frecency.nvim)**: frequent and recent file jump  
-		- **[kkharji/sqlite.lua](https://github.com/tami5/sqlite.lua)**: `SQLite` wrapper for Neovim  
 	- **[jvgrootveld/telescope-zoxide](https://github.com/nvim-telescope/telescope-zoxide)**: jump to directory recorded by `zoxide`  
 	- **[nvim-telescope/telescope-live-grep-args.nvim](https://github.com/nvim-telescope/telescope-live-grep-args.nvim)**: supprt args when using `live_grep`  
 - **[mfussenegger/nvim-dap](https://github.com/mfussenegger/nvim-dap)**: Debug Adapter Protocol client implementation for Neovim  
