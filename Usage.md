@@ -82,7 +82,7 @@ init.lua
 
 ### About user overrides (settings, options, events, etc.)
 > **Note:**
-> - `lua/user` is [in the search path of `require`](https://github.com/ayamir/nvimdots/blob/2b84dbb109eda37030104739841b067239222ca3/lua/core/pack.lua#L26-L34). So for example, instead of requiring `user.configs.editor` you should use `configs.editor` instead.
+> - `lua/user` is [in the search path of `require`](https://github.com/ayamir/nvimdots/blob/647c23f9973fbb4a1228948afeb792e15b8c04a0/lua/core/pack.lua#L26-L34). So for example, instead of requiring `user.configs.editor` you should use `configs.editor` instead.
 > - The discussions in [#888](https://github.com/ayamir/nvimdots/issues/888), [#972](https://github.com/ayamir/nvimdots/issues/972), and [#973](https://github.com/ayamir/nvimdots/pull/973) may be useful if you want to know more implementation details.
 
 Generally speaking, we have a custom loader for user configs that honors your preferences (which means it'll either _merge with_ or _overwrite_ the base configs). It has the following characteristics:
