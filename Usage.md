@@ -171,7 +171,7 @@ end
 
 1. Check whether the plugin is written in `lua` or not.
 
-2. Add a new entry in `user/configs/<scope>/<plugin-name>.lua`. Note that the file must have the same name as the parent spec defined in `user/config`.
+2. Add a new entry in `user/configs/<scope>/<plugin-name>.lua`. Note that the file must have the same name as the parent spec defined in `lua/modules/configs/<scope>/`.
 
 3. If your plugin is written in `lua`, override it via: _(See below for an example)_
 
