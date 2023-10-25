@@ -44,7 +44,7 @@ directory.
 
     - `plugins/{scope}.lua` contains user-added (custom) plugins within the corresponding scope.
     - `configs/{plugin-name}.lua` contains default plugin overrides using the plugin's base config filename.
-    - `configs/{scope}/` directory contains user-added plugin settings according to the scope.
+    - `configs/` directory contains user-added plugin settings according to the scope.
       - `dap-clients/` directory contains the settings of DAP clients.
       - `lsp-servers/` directory contains the settings of LSP servers.
 
@@ -171,7 +171,7 @@ end
 
 1. Check whether the plugin is written in `lua` or not.
 
-2. Add a new entry in `user/configs/<scope>/<plugin-name>.lua`. Note that the file must have the same name as the parent spec defined in `lua/modules/configs/<scope>/`.
+2. Add a new entry in `user/configs/<plugin-name>.lua`. Note that the file must have the same name as the parent spec defined in `lua/modules/configs/<scope>/`.
 
 3. If your plugin is written in `lua`, override it via: _(See below for an example)_
 
@@ -187,7 +187,7 @@ end
 
 Here is an example (If the plugin is written in `lua`):
 
-- `user/configs/tool/telescope.lua`
+- `user/configs/telescope.lua`
 
   - Update value or add (key, value) pair by `return`ing a table.
 
@@ -221,7 +221,7 @@ Here is an example (If the plugin is written in `lua`):
 
 Another example (If the plugin is written in `VimScript`):
 
-- `user/configs/lang/vim-go.lua`
+- `user/configs/vim-go.lua`
 
 ```lua
 return function()
@@ -231,7 +231,7 @@ end
 
 ### Steps to add a new plugin
 
-1. Make a sub-directory called `<scope>` under `user/configs` and a file called `<scope>.lua` under `plugins/`. `<scope>.lua` should contain the following initial content:
+1. Make a sub-directory called `<scope>` under `user/configs/` and a file called `<scope>.lua` under `plugins/`. `<scope>.lua` should contain the following initial content:
 > **Note:** Here we adopt a structure similar to `lua/modules/configs` for user configuration
 
 ```lua
