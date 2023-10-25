@@ -187,7 +187,7 @@ end
 
 Here is an example (If the plugin is written in `lua`):
 
-- `user/configs/telescope.lua`
+- `user/configs/tool/telescope.lua`
 
   - Update value or add (key, value) pair by `return`ing a table.
 
@@ -221,7 +221,7 @@ Here is an example (If the plugin is written in `lua`):
 
 Another example (If the plugin is written in `VimScript`):
 
-- `user/configs/vim-go.lua`
+- `user/configs/lang/vim-go.lua`
 
 ```lua
 return function()
