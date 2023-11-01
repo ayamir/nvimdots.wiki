@@ -466,6 +466,12 @@ return {
 
     Modify `user/settings` -> `settings[server_formatting_block_list]`.
 
+  - Define extra <formatter> args
+
+    Create a file called `<formatter_name>.lua` under `lua/user/configs/formatters/` and return a table including args.
+
+    For example: create a file called `clang_format.lua` under `lua/user/configs/formatters/` and fill the content with `return {"-style=file"}`. (Then the `clang_format` will respect the format-related file like `.clang-format` under the project root directory.)
+
 - Changes in LSP server and Linter behavior
 
   - Create and edit `user/configs/lsp-servers/<server-name>.lua`.
