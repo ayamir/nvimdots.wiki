@@ -11,7 +11,7 @@ The default **leader** key is `<Space>`.
 For `macOS` users, please refer to [this issue](https://github.com/ayamir/nvimdots/issues/344#issuecomment-1333725188) to make `Alt` key work.
 
 |                          Effect                           | Mode |            Shortcut           |
-| :-------------------------------------------------------: |:-:  | :----------------------------: |
+| :-------------------------------------------------------: |:-:   | :---------------------------: |
 |              open vscode-like command panel               | `N` |            `<C-p>`             |
 |                        sync plugins                       | `N` |          `<leader>ps`          |
 |                       clean plugins                       | `N` |          `<leader>px`          |
@@ -59,6 +59,7 @@ For `macOS` users, please refer to [this issue](https://github.com/ayamir/nvimdo
 |                   find file in history                    | `N` |          `<leader>fe`          |
 |            find directory recorded by `zoxide`            | `N` |          `<leader>fz`          |
 |                       find project                        | `N` |          `<leader>fp`          |
+|            toggle symbols outline in Telescope            | `N` |             `gto`              |
 |               **Vanilla vim operations**                  |     |                                |
 |                    escape insert mode                     | `I` |              `jk`              |
 |           \[fold current\]/\[unfold collapsed\] block     | `I` |            `<S-Tab>`           |
@@ -66,7 +67,7 @@ For `macOS` users, please refer to [this issue](https://github.com/ayamir/nvimdo
 |                     show code action                      | `N` |              `ga`              |
 |                    preview definition                     | `N` |              `gd`              |
 |                    jump to definition                     | `N` |              `gD`              |
-|                   toggle tagbar(outline)                  | `N` |              `go`              |
+|                  toggle tagbar (outline)                  | `N` |              `go`              |
 |                 lsp rename in current file                | `N` |              `gr`              |
 |                  rename in current project                | `N` |              `gR`              |
 |                    show signature help                    | `N` |              `gs`              |
