@@ -363,9 +363,11 @@ return {
 
 _(If you need help, feel free to open an issue.)_
 
-### Steps to remove a plugin
+### Steps to disable a plugin
 
 1. Add the plugin's full (repo) name to `settings["disabled_plugins"]` inside `user/settings.lua`.
+
+> **NOTE**: You have no need to add original repo to `disabled_plugins` if you want to use a forked repo, see [#1077](https://github.com/ayamir/nvimdots/issues/1077) and [#1079](https://github.com/ayamir/nvimdots/pull/1079).
 
 Here is an example:
 
