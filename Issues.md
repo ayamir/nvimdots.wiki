@@ -1,5 +1,9 @@
 **This page is not frequently updated, so please also check issues opened and closed to find answer.**
 
+## Telescope colorscheme preview not works
+
+https://github.com/ayamir/nvimdots/pull/1085#issuecomment-1833612011
+
 ## `nvim-qt` command not showing
 
 `lazy.nvim` will reset `rtp` for better performance. In this case, `nvim-qt`'s rtp got reset, so it's not shown in the command candidate.
