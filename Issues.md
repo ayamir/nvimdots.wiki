@@ -67,7 +67,7 @@ You can use `tail ~/.cache/nvim/lsp.log` to check latest error info.
 
 1. Prepare your original image.
 2. Use [ascii-image-converter](https://github.com/TheZoraiz/ascii-image-converter) convert it to ascii image.
-3. Change the startup image following instructions discussed in https://github.com/ayamir/nvimdots/issues/1122.
+3. set the ascii image as the value of `dashboard_image` in `lua/user/settings.lua`.
 4. Resatrt `nvim`.
 
 ## Debug for c/cpp
