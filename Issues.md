@@ -25,10 +25,6 @@ For example (gopls):
 Your root directory need a `go.mod` and your `.go` file need to be created
 first. Then LSP will autostart when you edit `.go` file next time.
 
-## Disable `FormatOnSave` by default
-
-Set `settings["format_on_save"] = false` in `lua/core/settings.lua`
-
 ## Copilot setup.
 
 Make sure your github account is signed up for [copilot](https://copilot.github.com/).
@@ -62,13 +58,6 @@ You need to use the latest LTS version (such as `v16.13.2`) to make sure `LSP` i
 Relevant debug info is located in `~/.cache/nvim/lsp.log`.
 
 You can use `tail ~/.cache/nvim/lsp.log` to check latest error info.
-
-## Change dashboard startup image
-
-1. Prepare your original image.
-2. Use [ascii-image-converter](https://github.com/TheZoraiz/ascii-image-converter) convert it to ascii image.
-3. set the ascii image as the value of `dashboard_image` in `lua/user/settings.lua`.
-4. Resatrt `nvim`.
 
 ## Debug for c/cpp
 
