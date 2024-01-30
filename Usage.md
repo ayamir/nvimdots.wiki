@@ -296,7 +296,7 @@ return function()
 end
 ```
 
-1. Create `user/config/specs.lua`;
+1. Create `user/configs/specs.lua`;
 
 2.1. **I want to set `popup.delay_ms` to 20**:
 ```lua
