@@ -63,6 +63,10 @@ You can use `tail ~/.cache/nvim/lsp.log` to check latest error info.
 
 Make sure first use `g++` or `clang++` with `-g` flag to get executable `a.out` file.
 
+## Change Dashboard Startup Image
+
+set `dashboard_image` in `lua/user/settings.lua`.
+
 ## Remove `nvimdots`
 
 For *nix:
