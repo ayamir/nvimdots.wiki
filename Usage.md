@@ -167,6 +167,19 @@ return function(defaults)
 end
 ```
 
+### Steps to override existing plugin `lazy`-related configs
+
+1. Add a new file in `user/plugins/<scope>.lua`.
+
+2. Set your config in `user/plugins/<scope>.lua`.
+
+Example: Set `lazy = false` for `olimorris/persisted.nvim` in `user/plugins/editor.lua`.
+```lua
+editor["olimorris/persisted.nvim"] = {
+	lazy = false,
+}
+```
+
 ### Steps to modify plugin configs
 
 1. Check whether the plugin is written in `lua` or not.
@@ -185,7 +198,7 @@ end
 
 - Returning a function containing sequences of `vim.g.<options> = foobar`.
 
-Here is an example (If the plugin is written in `lua`):
+Example: (If the plugin is written in `lua`):
 
 - `user/configs/telescope.lua`
 
@@ -219,7 +232,7 @@ Here is an example (If the plugin is written in `lua`):
   }
   ```
 
-Another example (If the plugin is written in `VimScript`):
+Example (If the plugin is written in `VimScript`):
 
 - `user/configs/vim-go.lua`
 
@@ -246,7 +259,7 @@ return custom
 
    - Create a new `.lua` file with plugin name as the filename under `user/configs/<scope>` _(the filename can be slightly different, as long as it can be understood by you)_.
 
-Here is an example:
+Example:
 
 - `user/plugins/editor.lua`
 
@@ -369,7 +382,7 @@ _(If you need help, feel free to open an issue.)_
 
 > **NOTE**: You have no need to add original repo to `disabled_plugins` if you want to use a forked repo, see [#1077](https://github.com/ayamir/nvimdots/issues/1077) and [#1079](https://github.com/ayamir/nvimdots/pull/1079).
 
-Here is an example:
+Example:
 
 - `lua/settings.lua`
 
@@ -402,7 +415,7 @@ settings["disabled_plugins"] = {
 
 - Set the value to empty or `false` to remove the base keymap.
 
-Here is an example
+Example
 
 - `user/keymap/ui.lua`
 
@@ -438,7 +451,7 @@ return {
 
   Modify `user/settings` -> `settings[null_ls_deps]`, you can find available sources [here](https://github.com/jose-elias-alvarez/null-ls.nvim/tree/main/lua/null-ls/builtins). If you want to change the behavior of a specific `null-ls` source, set the extra arguments in `user/configs/null-ls.lua` -> `sources` table. _(See below for an example)_ Restart `nvim` to install the new `null-ls` sources.
 
-Here is an example
+Example
 
 - `user/configs/null-ls.lua`
 
@@ -490,7 +503,7 @@ return {
 
 - See `lua/core/events.lua` for the avalilable keys.
 
-Here is an example
+Example
 
 - `user/events.lua`
 
@@ -511,7 +524,7 @@ return definitions
 
 - Global options are listed directly.
 
-Here is an example
+Example
 
 - `user/options.lua`
 
@@ -530,7 +543,7 @@ return options
 
 - See `lua/core/settings.lua` for the keys and corresponding valid values.
 
-Here is an example
+Example
 
 - `user/settings.lua`
 
