@@ -167,11 +167,9 @@ return function(defaults)
 end
 ```
 
-### Steps to override existing plugin `lazy`-related configs
+### Steps to override existing plugin `lazy.nvim` related configs
 
-1. Add a new file in `user/plugins/<scope>.lua`.
-
-2. Set your config in `user/plugins/<scope>.lua`.
+1. Set your config in `user/plugins/<scope>.lua`.
 
 Example: Set `lazy = false` for `olimorris/persisted.nvim` in `user/plugins/editor.lua`.
 ```lua
