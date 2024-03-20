@@ -65,7 +65,15 @@ Make sure first use `g++` or `clang++` with `-g` flag to get executable `a.out` 
 
 ## Change Dashboard Startup Image
 
-set `dashboard_image` in `lua/user/settings.lua`.
+set `dashboard_image` in `lua/user/settings.lua`, i.e.:
+
+```lua
+settings["dashboard_image"] = function()
+	return {
+		-- your ascii image
+	}
+end
+```
 
 ## Remove `nvimdots`
 
