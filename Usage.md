@@ -281,6 +281,34 @@ return function() -- This file MUST return a function accepting no parameter and
 end
 ```
 
+If you want to add a VimScript plugin with modified configuration, you should use `init` rather `config`. For example:
+
+- `user/plugins/editor.lua`
+
+```lua
+local editor = {}
+editor["mg979/vim-visual-multi"] = {
+	lazy = true,
+	event = { "CursorHold", "CursorHoldI" },
+        -- use init rather than config
+	init = require("configs.editor.visual-multi"),
+}
+return editor
+```
+
+- `user/configs/editor/visual-multi.lua`
+
+```lua
+return function()
+	vim.g.VM_default_mappings = 0
+	vim.g.VM_maps = {
+		["Find Under"] = "<C-x>",
+		["Find Subword Under"] = "<C-x>",
+	}
+	vim.g.VM_mouse_mappings = 1
+end
+```
+
 ### Full Example
 Let's apply the above steps to an actual situation:
 
