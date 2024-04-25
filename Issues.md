@@ -68,11 +68,9 @@ Make sure first use `g++` or `clang++` with `-g` flag to get executable `a.out` 
 set `dashboard_image` in `lua/user/settings.lua`, i.e.:
 
 ```lua
-settings["dashboard_image"] = function()
-	return {
-		-- your ascii image
-	}
-end
+settings["dashboard_image"] = {
+	-- your ascii image
+}
 ```
 
 ## Remove `nvimdots`
