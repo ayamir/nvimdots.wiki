@@ -379,7 +379,7 @@ return function()
 end
 ```
 
-**Don't call `load_plugin` in your override file which will cause infinite recusive invoke.**
+**Don't call `load_plugin` in your override file which will cause infinite recursive invoke.**
 
 2.3 **I want to use the plugin's default options**:
 ```lua
