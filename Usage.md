@@ -371,6 +371,7 @@ end
 And `load_plugin` would instead do: `require("specs").setup({opts})`
 
 -- OR You can replace the configuration completely by return a function which calls `require("specs").setup({})`
+
 ```lua
 return function()
     require("specs").setup({
