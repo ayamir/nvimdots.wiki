@@ -1,6 +1,9 @@
 **This page is not frequently updated, so please also check issues opened and closed to find answer.**
 
+## How to uninstall all plugins?
+
 ## Telescope colorscheme preview not works
+https://github.com/ayamir/nvimdots/discussions/1307#discussioncomment-9869904
 
 https://github.com/ayamir/nvimdots/pull/1085#issuecomment-1833612011
 
