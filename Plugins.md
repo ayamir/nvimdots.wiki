@@ -1,4 +1,5 @@
 ## Internal relationship
+
 The plugins' dependency tree is as follows _(click to enlarge)_:
 
 [![dep-diag](https://github.com/ayamir/nvimdots/assets/50296129/252a55af-35ae-4f8b-aee7-e6d88adf31d3)](https://github.com/ayamir/nvimdots/assets/50296129/252a55af-35ae-4f8b-aee7-e6d88adf31d3)
@@ -101,7 +102,7 @@ digraph plugins_load_seq {
 	"cmp-tabnine (opt)" -> "codeium.nvim (opt)" [color="0.649 0.701 0.701" style="dashed"];
 	"codeium.nvim (opt)" -> "nvim-cmp" [color="0.649 0.701 0.701" style="dashed"];
 	"friendly-snippets" -> "LuaSnip" [color="0.649 0.701 0.701" style="dashed"];
-	
+
 	CursorHold -> "Comment.nvim" [color="0.649 0.701 0.701"];
 	CursorHold -> "clever-f.vim" [color="0.649 0.701 0.701"];
 	CursorHold -> "better-escape.nvim" [color="0.649 0.701 0.701"];
@@ -269,108 +270,122 @@ CursorHold [color="0.590 0.273 1.000"];
 CursorHoldI [color="0.590 0.273 1.000"];
 }
 ```
+
 </details>
 
 ## Scopes
 
 ### Completion
 
-- **[neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)**: Neovim's native LSP configuration  
-	- **[williamboman/mason.nvim](https://github.com/williamboman/mason.nvim)**: package manager for LSP, DAP servers, linters and formatters  
-	- **[williamboman/mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim)**: using `nvim-lspconfig` with `mason.nvim`  
-	- **[glepnir/lspsaga.nvim](https://github.com/glepnir/lspsaga.nvim)**: better LSP functions  
-	- **[ray-x/lsp_signature.nvim](https://github.com/ray-x/lsp_signature.nvim)**: show signature when completing function parameters  
-- **[hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp)**: auto completion plugin for Neovim  
-	- **[L3MON4D3/LuaSnip](https://github.com/L3MON4D3/LuaSnip)**: snippets completion engine for `nvim-cmp`  
-		- **[rafamadriz/friendly-snippets](https://github.com/rafamadriz/friendly-snippets)**: snippets source for `LusSnip`  
-	- **[lukas-reineke/cmp-under-comparator](https://github.com/lukas-reineke/cmp-under-comparator)**: better completion sorting for underline items in `nvim-cmp`  
-	- **[saadparwaiz1/cmp_luasnip](https://github.com/saadparwaiz1/cmp_luasnip)**: luasnip source for `nvim-cmp`  
-	- **[hrsh7th/cmp-nvim-lsp](https://github.com/hrsh7th/cmp-nvim-lsp)**: lsp source for `nvim-cmp`  
-	- **[hrsh7th/cmp-nvim-lua](https://github.com/hrsh7th/cmp-nvim-lua)**: lua source for `nvim-cmp`  
-	- **[andersevenrud/cmp-tmux](https://github.com/andersevenrud/compe-tmux)**: tmux source for `nvim-cmp`  
-	- **[hrsh7th/cmp-path](https://github.com/hrsh7th/cmp-path)**: path source for `nvim-cmp`  
-	- **[f3fora/cmp-spell](https://github.com/f3fora/cmp-spell)**: spell source for `nvim-cmp`  
-	- **[ray-x/cmp-treesitter](https://github.com/ray-x/cmp-treesitter)**: treesitter source for `nvim-cmp`  
-	- **[hrsh7th/cmp-buffer](https://github.com/hrsh7th/cmp-buffer)**: buffer source for `nvim-cmp`  
-	- **[kdheepak/cmp-latex-symbols](https://github.com/kdheepak/cmp-latex-symbols)**: latex symbols source for `nvim-cmp`
-- **[jose-elias-alvarez/null-ls.nvim](https://github.com/jose-elias-alvarez/null-ls.nvim)**: use Neovim as a language server via Lua  
-	- **[jay-babu/mason-null-ls.nvim](https://github.com/jay-babu/mason-null-ls.nvim)**: using `null-ls` with `mason.nvim`  
-- **[zbirenbaum/copilot.lua](https://github.com/zbirenbaum/copilot.lua)**: lua port of `copilot.vim`  
-	- **[zbirenbaum/copilot-cmp](https://github.com/zbirenbaum/copilot-cmp)**: copilot source for `nvim-cmp`
+- **neovim/nvim-lspconfig**: Neovim's native LSP configuration
+  - **williamboman/mason.nvim**: package manager for LSP, DAP servers, linters and formatters
+  - **williamboman/mason-lspconfig.nvim**: using `nvim-lspconfig` with `mason.nvim`
+  - **folke/neoconf.nvim**: used for managing global and project-local settings
+  - **Jint-lzxy/lsp_signature.nvim**: show signature when completing function parameters
+- **glepnir/lspsaga.nvim**: better LSP functions
+  - **nvim-tree/nvim-web-devicons**: nerdfont source
+- **stevearc/aerial.nvim**: a code outline window for skimming and quick navigation
+- **DNLHC/glance.nvim**: previewing, navigating and editing LSP locations in one place
+- **joechrisellis/lsp-format-modifications.nvim**: partially format modified code
+- **nvimtools/none-ls.nvim**: use Neovim as a language server via Lua
+  - **nvim-lua/plenary.nvim**: Lua function collections
+  - **jay-babu/mason-null-ls.nvim**: using `null-ls` with `mason.nvim`
+- **hrsh7th/nvim-cmp**: auto completion plugin for Neovim
+
+  - **L3MON4D3/LuaSnip**: snippets completion engine for `nvim-cmp`
+    - **rafamadriz/friendly-snippets**: snippets source for `LusSnip`
+  - **lukas-reineke/cmp-under-comparator**: better completion sorting for underline items in `nvim-cmp`
+  - **saadparwaiz1/cmp_luasnip**: luasnip source for `nvim-cmp`
+  - **hrsh7th/cmp-nvim-lsp**: lsp source for `nvim-cmp`
+  - **hrsh7th/cmp-nvim-lua**: lua source for `nvim-cmp`
+  - **andersevenrud/cmp-tmux**: tmux source for `nvim-cmp`
+  - **hrsh7th/cmp-path**: path source for `nvim-cmp`
+  - **f3fora/cmp-spell**: spell source for `nvim-cmp`
+  - **hrsh7th/cmp-buffer**: buffer source for `nvim-cmp`
+  - **kdheepak/cmp-latex-symbols**: latex symbols source for `nvim-cmp`
+  - **ray-x/cmp-treesitter**: treesitter source for `nvim-cmp`
+
+- **zbirenbaum/copilot.lua**: lua port of `copilot.vim`
+  - **zbirenbaum/copilot-cmp**: copilot source for `nvim-cmp`
 
 ### Editor
 
-- **[rainbowhxch/accelerated-jk.nvim](https://github.com/rainbowhxch/accelerated-jk.nvim)**: accelerated `j`/`k`  
-- **[m4xshen/autoclose.nvim](https://github.com/m4xshen/autoclose.nvim)**: auto pairs & closes brackets  
-- **[olimorris/persisted.nvim](https://github.com/olimorris/persisted.nvim)**: session management  
-- **[max397574/better-escape.nvim](https://github.com/max397574/better-escape.nvim)**: replace `esc` with `jk`  
-- **[LunarVim/bigfile.nvim](https://github.com/LunarVim/bigfile.nvim)**: provide support for editing large files  
-- **[ojroques/nvim-bufdel](https://github.com/ojroques/nvim-bufdel)**: close buffer gently with `bufferline.nvim`  
-- **[rhysd/clever-f.vim](https://github.com/rhysd/clever-f.vim)**: extended `f`, `F`, `t` and `T` key mappings for Neovim
-- **[numToStr/Comment.nvim](https://github.com/numToStr/Comment.nvim)**: better comment
-- **[sindrets/diffview.nvim](https://github.com/sindrets/diffview.nvim)**: git diff view  
-- **[junegunn/vim-easy-align](https://github.com/junegunn/vim-easy-align)**: easy alignment  
-- **[phaazon/hop.nvim](https://github.com/phaazon/hop.nvim)**: better motion jumping  
-- **[RRethy/vim-illuminate](https://github.com/RRethy/vim-illuminate)**: highlight current cursor word  
-- **[romainl/vim-cool](https://github.com/romainl/vim-cool)**: auto-clear highlight after search  
-- **[lambdalisue/suda.vim](https://github.com/lambdalisue/suda.vim)**: allows one to edit a file with prevledges from an unprivledged session  
-- **[nvim-treesitter/nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)**: super powerful code highlighter  
-	- **[nvim-treesitter-context](https://github.com/nvim-treesitter/nvim-treesitter-context)**: shows the context of the currently visible buffer contents  
-	- **[nvim-treesitter/nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects)**: move between textobjects  
-	- **[p00f/nvim-ts-rainbow](https://github.com/p00f/nvim-ts-rainbow)**: rainbow brackets  
-	- **[JoosepAlviste/nvim-ts-context-commentstring](https://github.com/JoosepAlviste/nvim-ts-context-commentstring)**: context-based comment  
-	- **[mfussenegger/nvim-treehopper](https://github.com/mfussenegger/nvim-treehopper)**: select textobject like `hop.nvim`  
-	- **[andymass/vim-matchup](https://github.com/andymass/vim-matchup)**: better matchup for `%`  
-	- **[windwp/nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag)**: faster `vim-closetag`  
-	- **[NvChad/nvim-colorizer.lua](https://github.com/norcalli/nvim-colorizer.lua)**: display detected color  
-	- **[abecodes/tabout.nvim](https://github.com/abecodes/tabout.nvim)**: tabout between bracket
+- **olimorris/persisted.nvim**: session management
+- **m4xshen/autoclose.nvim**: auto pairs & closes brackets
+- **LunarVim/bigfile.nvim**: provide support for editing large files
+- **ojroques/nvim-bufdel**: close buffer gently with `bufferline.nvim`
+- **folke/flash.nvim**: navigate your code with search labels, enhanced character motions, and Treesitter integration
+- **numToStr/Comment.nvim**: better comment
+- **sindrets/diffview.nvim**: git diff view
+- **echasnovski/mini.align**: align text interactively
+- **smoka7/hop.nvim**: better motion jumping
+- **tzachar/local-highlight.nvim**: highlights uses of word under cursor within viewing window
+- **brenoprata10/nvim-highlight-colors**: highlight colors
+- **romainl/vim-cool**: auto-clear highlight after search
+- **lambdalisue/suda.vim**: allows one to edit a file with prevledges from an unprivledged session
+- **tpope/vim-sleuth**: automatically adjusts `shiftwidth` and `expandtab` based on current file
+- **nvim-pack/nvim-spectre**: find and replace on project-based
+- **mrjones2014/smart-splits.nvim**: combind navigation and resizing of Neovim and terminal multiplexer splits
+- **nvim-treesitter/nvim-treesitter**: super powerful code highlighter
+  - **andymass/vim-matchup**: better matchup for `%`
+  - **mfussenegger/nvim-treehopper**: select textobject like `hop.nvim`
+  - **nvim-treesitter/nvim-treesitter-textobjects**: move between textobjects
+  - **windwp/nvim-ts-autotag**: faster `vim-closetag`
+  - **nvim-treesitter-context**: shows the context of the currently visible buffer contents
+  - **JoosepAlviste/nvim-ts-context-commentstring**: context-based comment
 
 ### Lang
 
-- **[fatih/vim-go](https://github.com/fatih/vim-go)**: plugin for golang  
-- **[simrat39/rust-tools.nvim](https://github.com/simrat39/rust-tools.nvim)**: plugin for rust  
-- **[Saecki/crates.nvim](https://github.com/Saecki/crates.nvim)**: manage `crates.io` dependencies
-- **[iamcco/markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim)**: render markdown preview  
-- **[chrisbra/csv.vim](https://github.com/chrisbra/csv.vim)**: plugin for csv  
+- **kevinhwang91/nvim-bqf**: better quick fix
+- **ray-x/go.nvim**: plugin for golang
+- **mrcjkb/rustaceanvim**: plugin for rust
+- **Saecki/crates.nvim**: manage `crates.io` dependencies
+- **iamcco/markdown-preview.nvim**: render markdown preview
+- **chrisbra/csv.vim**: plugin for csv
 
 ### Tool
 
-- **[tpope/vim-fugitive](https://github.com/tpope/vim-fugitive)**: git operations inside Neovim, by legendary tpope  
-- **[folke/which-key.nvim](https://github.com/folke/which-key.nvim)**: keymap hints  
-- **[nvim-tree/nvim-tree.lua](https://github.com/kyazdani42/nvim-tree.lua)**: better `netrw`  
-- **[ibhagwan/smartyank.nvim](https://github.com/ibhagwan/smartyank.nvim)**: provide tmux/OSC52 clipboard support  
-- **[michaelb/sniprun](https://github.com/michaelb/sniprun)**: run code snippet quickly  
-- **[akinsho/toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim)**: better terminal  
-- **[folke/trouble.nvim](https://github.com/folke/trouble.nvim)**: show code errors  
-- **[gelguy/wilder.nvim](https://github.com/gelguy/wilder.nvim)**: command mode completions  
-	- **[romgrk/fzy-lua-native](https://github.com/romgrk/fzy-lua-native)**: `fzy` support for `wilder.nvim`  
-- **[nvim-telescope/telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)**: general fuzzy filder  
-	- **[nvim-tree/nvim-web-devicons](https://github.com/kyazdani42/nvim-web-devicons)**: nerd font icons  
-	- **[nvim-lua/plenary.nvim](https://github.com/nvim-lua/plenary.nvim)**: required by `telescope.nvim`  
-	- **[nvim-lua/popup.nvim](https://github.com/nvim-lua/popup.nvim)**: required by `telescope.nvim`  
-	- **[debugloop/telescope-undo.nvim](https://github.com/debugloop/telescope-undo.nvim)**: fuzzy find undo history  
-	- **[ahmedkhalf/project.nvim](https://github.com/ahmedkhalf/project.nvim)**: manage projects  
-	- **[nvim-telescope/telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim)**: `fzf` search  
-	- **[nvim-telescope/telescope-frecency.nvim](https://github.com/nvim-telescope/telescope-frecency.nvim)**: frequent and recent file jump  
-	- **[jvgrootveld/telescope-zoxide](https://github.com/nvim-telescope/telescope-zoxide)**: jump to directory recorded by `zoxide`  
-	- **[nvim-telescope/telescope-live-grep-args.nvim](https://github.com/nvim-telescope/telescope-live-grep-args.nvim)**: supprt args when using `live_grep`  
-- **[mfussenegger/nvim-dap](https://github.com/mfussenegger/nvim-dap)**: Debug Adapter Protocol client implementation for Neovim  
-	- **[rcarriga/nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui)**: UI for DAP  
+- **tpope/vim-fugitive**: git operations inside Neovim, by legendary tpope
+- **Bekaboo/dropbar.nvim**: winbar breadcrumbs
+- **nvim-tree/nvim-tree.lua**: better `netrw`
+- **ibhagwan/smartyank.nvim**: provide tmux/OSC52 clipboard support
+- **michaelb/sniprun**: run code snippet quickly
+- **akinsho/toggleterm.nvim**: better terminal
+- **folke/trouble.nvim**: show code errors
+- **folke/which-key.nvim**: keymap hints
+- **gelguy/wilder.nvim**: command mode completions
+  - **romgrk/fzy-lua-native**: `fzy` support for `wilder.nvim`
+- **nvim-telescope/telescope.nvim**: general fuzzy filder
+  - **nvim-lua/plenary.nvim**: required by `telescope.nvim`
+  - **nvim-tree/nvim-web-devicons**: nerd font icons
+  - **jvgrootveld/telescope-zoxide**: jump to directory recorded by `zoxide`
+  - **debugloop/telescope-undo.nvim**: fuzzy find undo history
+  - **nvim-telescope/telescope-frecency.nvim**: frequent and recent file jump
+  - **nvim-telescope/telescope-live-grep-args.nvim**: supprt args when using `live_grep`
+  - **nvim-telescope/telescope-fzf-native.nvim**: `fzf` search
+  - **FabianWirth/search.nvim**: all-in-one telescope collections panel
+  - **ahmedkhalf/project.nvim**: manage projects
+  - **aaronhallaert/advanced-git-search.nvim**: fuzzy-finding git stuffs
+    - **tpope/vim-rhubarb**: github extension for vim-fugitive
+    - **tpope/vim-fugitive**: git wrapper
+    - **sindrets/diffview.nvim**: show diffview for git
+- **mfussenegger/nvim-dap**: Debug Adapter Protocol client implementation for Neovim
+  - **rcarriga/nvim-dap-ui**: UI for DAP
+    - **nvim-neotest/nvim-nio**: A library for asynchronous IO
+  - **jay-babu/mason-nvim-dap.nvim**: bridges `mason.nvim` and `nvim-dap`
 
 ### UI
 
-- **[goolord/alpha-nvim](https://github.com/goolord/alpha-nvim)**: better startup page  
-- **[akinsho/bufferline.nvim](https://github.com/akinsho/bufferline.nvim)**: tab and buffer management  
-- **[catppuccin/nvim](https://github.com/catppuccin/nvim)**: catppuccin theme  
-- **[sainnhe/edge](https://github.com/sainnhe/edge)**: edge theme  
-- **[j-hui/fidget.nvim](https://github.com/j-hui/fidget.nvim)**: show lsp real-time status  
-- **[lewis6991/gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)**: show git status in `statuscolum`  
-- **[lukas-reineke/indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim)**: show indent with different level  
-- **[nvim-lualine/lualine.nvim](https://github.com/hoob3rt/lualine.nvim)**: minimal, fast but customizable `statusline`  
-- **[zbirenbaum/neodim](https://github.com/zbirenbaum/neodim)**: dimming the unused symbols  
-- **[karb94/neoscroll.nvim](https://github.com/karb94/neoscroll.nvim)**: smooth scroll  
-- **[shaunsingh/nord.nvim](https://github.com/shaunsingh/nord.nvim)**: nord theme  
-- **[rcarriga/nvim-notify](https://github.com/rcarriga/nvim-notify)**: animated notify  
-- **[dstein64/nvim-scrollview](https://github.com/dstein64/nvim-scrollview)**: scroll-able scrollbar  
-- **[folke/paint.nvim](https://github.com/folke/paint.nvim)**: easily add additional highlights to buffers  
-- **[edluffy/specs.nvim](https://github.com/edluffy/specs.nvim)**: hint cursor place when jump multiple lines
+- **goolord/alpha-nvim**: better startup page
+- **akinsho/bufferline.nvim**: tab and buffer management
+- **Jint-lzxy/nvim**: catppuccin theme
+- **j-hui/fidget.nvim**: show lsp real-time status
+- **lewis6991/gitsigns.nvim**: show git status in `statuscolum`
+- **lukas-reineke/indent-blankline.nvim**: show indent with different level
+- **nvim-lualine/lualine.nvim**: minimal, fast but customizable `statusline`
+- **zbirenbaum/neodim**: dimming the unused symbols
+- **karb94/neoscroll.nvim**: smooth scroll
+- **rcarriga/nvim-notify**: animated notify
+- **folke/paint.nvim**: easily add additional highlights to buffers
+- **folke/todo-comments.nvim**: highlight certain keywords in commnets
+- **dstein64/nvim-scrollview**: scroll-able scrollbar
