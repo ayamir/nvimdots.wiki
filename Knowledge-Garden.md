@@ -1,5 +1,5 @@
 > [!NOTE]  
-> This wiki page catalogues all discussions and issues containing useful information.
+> This wiki page catalogues all discussions and issues containing useful information. You can also search for the [educational](https://github.com/ayamir/nvimdots/labels/educational) label, which serves the same purpose.
 ---
 
 ###  🤿 Deep dive into Neovim
