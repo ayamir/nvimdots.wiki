@@ -147,7 +147,7 @@ jobs:
 
 ## Customize your experience (Available Options)
 
-Have a look at [default.nix (selection)](https://github.com/ayamir/nvimdots/blob/main/nixos/neovim/default.nix#L11-L63) for more information.
+Have a look at [default.nix (selection)](https://github.com/ayamir/nvimdots/blob/main/nixos/neovim/default.nix) for more information.
 
 ## FAQ (Frequently Asked Questions)
 
