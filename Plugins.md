@@ -1,8 +1,8 @@
-## Internal relationship
+## Interdependencies among plugins
 
 The plugins' dependency tree is as follows _(click to enlarge)_:
 
-[![dep-diag](https://github.com/ayamir/nvimdots/assets/50296129/252a55af-35ae-4f8b-aee7-e6d88adf31d3)](https://github.com/ayamir/nvimdots/assets/50296129/252a55af-35ae-4f8b-aee7-e6d88adf31d3)
+[![deps-diag](https://github.com/ayamir/nvimdots/assets/50296129/bef16c97-f0f2-4a53-b214-141b8446346e)](https://github.com/ayamir/nvimdots/assets/50296129/bef16c97-f0f2-4a53-b214-141b8446346e)
 
 - Legend:
 
@@ -12,19 +12,18 @@ The plugins' dependency tree is as follows _(click to enlarge)_:
 └─┘             └─┘
 
 ┌─┐             ┌─┐
-│A│ ─  ─  ─  ─► │B│     Dashed line indicates "B depends on A, or A must be loaded before B"
+│A│ ─  ─  ─  ─► │B│     Dotted line arrow indicates "B depends on A, or A must be loaded before B"
 └─┘             └─┘
 
-* Neovim starts loading from `init`
+* Neovim begins loading from `init`.
 
-* Light blue circles are events
+* Light blue circles represent events.
 
-* Dark blue circles are plugin names, where:
-  * Octagons are optional plugins
+* Dark blue circles represent plugin names, with octagons denoting optional plugins.
 
-* Green circle is the language server's core plugin
+* The green circle denotes the core plugin of the language server.
 
-* Self-contained plugins will load themselves when needed
+* Self-contained plugins load themselves when required.
 ```
 
 <details>
@@ -40,6 +39,7 @@ digraph plugins_load_seq {
 	init -> "self-contained" [color="0.649 0.701 0.701"];
 	start -> "catppuccin" [color="0.649 0.701 0.701"];
 	start -> "bigfile.nvim" [color="0.649 0.701 0.701"];
+	start -> "dropbar.nvim" [color="0.649 0.701 0.701"];
 
 	opt -> VeryLazy [color="0.619 0.714 0.714"];
 	opt -> BufNewFile [color="0.619 0.714 0.714"];
@@ -52,7 +52,6 @@ digraph plugins_load_seq {
 	BufReadPost -> LspAttach [color="0.619 0.714 0.714"];
 	LspAttach -> InsertEnter [color="0.619 0.714 0.714"];
 
-	VeryLazy -> "accelerated-jk.nvim" [color="0.649 0.701 0.701"];
 	VeryLazy -> "nvim-notify" [color="0.649 0.701 0.701"];
 
 	BufWinEnter -> "alpha-nvim" [color="0.649 0.701 0.701"];
@@ -60,28 +59,31 @@ digraph plugins_load_seq {
 	BufNewFile -> "bufferline.nvim" [color="0.649 0.701 0.701"];
 	BufNewFile -> "nvim-scrollview" [color="0.649 0.701 0.701"];
 	BufNewFile -> "lualine.nvim" [color="0.649 0.701 0.701"];
+	BufNewFile -> "local-highlight.nvim" [color="0.649 0.701 0.701"];
+	BufNewFile -> "vim-sleuth" [color="0.649 0.701 0.701"];
 
 	BufAdd -> "bufferline.nvim" [color="0.649 0.701 0.701"];
 	BufAdd -> "nvim-scrollview" [color="0.649 0.701 0.701"];
 	BufAdd -> "lualine.nvim" [color="0.649 0.701 0.701"];
+	BufAdd -> "local-highlight.nvim" [color="0.649 0.701 0.701"];
+
+	BufReadPre -> "nvim-treesitter" [color="0.649 0.701 0.701"];
+	"nvim-treesitter" -> "nvim-treesitter-context" [color="0.649 0.701 0.701"];
+	"nvim-treesitter-context" -> "nvim-treehopper" [color="0.649 0.701 0.701"];
+	"nvim-treehopper" -> "rainbow-delimiters.nvim" [color="0.649 0.701 0.701"];
+	"rainbow-delimiters.nvim" -> "nvim-treesitter-textobjects" [color="0.649 0.701 0.701"];
+	"nvim-treesitter-textobjects" -> "nvim-ts-context-commentstring" [color="0.649 0.701 0.701"];
+	"nvim-ts-context-commentstring" -> "nvim-ts-autotag" [color="0.649 0.701 0.701"];
+	"nvim-ts-autotag" -> "vim-matchup" [color="0.649 0.701 0.701"];
 
 	BufReadPost -> "hop.nvim" [color="0.649 0.701 0.701"];
 	BufReadPost -> "smartyank.nvim" [color="0.649 0.701 0.701"];
 	BufReadPost -> "fcitx5.nvim (opt)" [color="0.649 0.701 0.701"];
 	BufReadPost -> "indent-blankline.nvim" [color="0.649 0.701 0.701"];
+	BufReadPost -> "local-highlight.nvim" [color="0.649 0.701 0.701"];
 	BufReadPost -> "bufferline.nvim" [color="0.649 0.701 0.701"];
+	BufReadPost -> "vim-sleuth" [color="0.649 0.701 0.701"];
 	BufReadPost -> "nvim-scrollview" [color="0.649 0.701 0.701"];
-	BufReadPost -> "fidget.nvim" [color="0.649 0.701 0.701"];
-	BufReadPost -> "nvim-treesitter" [color="0.649 0.701 0.701"];
-	"nvim-treesitter" -> "nvim-treesitter-context" [color="0.649 0.701 0.701"];
-	"nvim-treesitter-context" -> "nvim-treesitter-textobjects" [color="0.649 0.701 0.701"];
-	"nvim-treesitter-textobjects" -> "nvim-ts-rainbow" [color="0.649 0.701 0.701"];
-	"nvim-ts-rainbow" -> "nvim-ts-context-commentstring" [color="0.649 0.701 0.701"];
-	"nvim-ts-context-commentstring" -> "nvim-ts-hint-textobject" [color="0.649 0.701 0.701"];
-	"nvim-ts-hint-textobject" -> "nvim-ts-autotag" [color="0.649 0.701 0.701"];
-	"nvim-ts-autotag" -> "vim-matchup" [color="0.649 0.701 0.701"];
-	"vim-matchup" -> "nvim-colorizer.lua" [color="0.649 0.701 0.701"];
-	"nvim-colorizer.lua" -> "tabout.nvim" [color="0.649 0.701 0.701"];
 
 	InsertEnter -> "nvim-cmp" [color="0.649 0.701 0.701"];
 	InsertEnter -> "vim-cool" [color="0.649 0.701 0.701"];
@@ -100,63 +102,73 @@ digraph plugins_load_seq {
 	"cmp-buffer" -> "cmp-latex-symbols" [color="0.649 0.701 0.701" style="dashed"];
 	"cmp-latex-symbols" -> "cmp-tabnine (opt)" [color="0.649 0.701 0.701" style="dashed"];
 	"cmp-tabnine (opt)" -> "codeium.nvim (opt)" [color="0.649 0.701 0.701" style="dashed"];
+	"nui.nvim (opt)" -> "codeium.nvim (opt)" [color="0.649 0.701 0.701" style="dashed"];
 	"codeium.nvim (opt)" -> "nvim-cmp" [color="0.649 0.701 0.701" style="dashed"];
 	"friendly-snippets" -> "LuaSnip" [color="0.649 0.701 0.701" style="dashed"];
 
 	CursorHold -> "Comment.nvim" [color="0.649 0.701 0.701"];
-	CursorHold -> "clever-f.vim" [color="0.649 0.701 0.701"];
-	CursorHold -> "better-escape.nvim" [color="0.649 0.701 0.701"];
-	CursorHold -> "vim-illuminate" [color="0.649 0.701 0.701"];
 	CursorHold -> "gitsigns.nvim" [color="0.649 0.701 0.701"];
 	CursorHold -> "project.nvim" [color="0.649 0.701 0.701"];
+	CursorHold -> "smart-splits.nvim" [color="0.649 0.701 0.701"];
+	CursorHold -> "flash.nvim" [color="0.649 0.701 0.701"];
 	CursorHold -> "neoscroll.nvim" [color="0.649 0.701 0.701"];
+	CursorHold -> "nvim-highlight-colors" [color="0.649 0.701 0.701"];
+	CursorHold -> "todo-comments.nvim" [color="0.649 0.701 0.701"];
 	CursorHold -> "which-key.nvim" [color="0.649 0.701 0.701"];
+	CursorHold -> "mini.align" [color="0.649 0.701 0.701"];
 	CursorHold -> "paint.nvim" [color="0.649 0.701 0.701"];
-	"mason-null-ls.nvim" -> "null-ls.nvim" [color="0.649 0.701 0.701" style="dashed"];
-	# "plenary.nvim" -> "null-ls.nvim" [color="0.649 0.701 0.701" style="dashed"];
-	CursorHold -> "null-ls.nvim" [color="0.649 0.701 0.701"];
+	"mason-null-ls.nvim" -> "none-ls.nvim" [color="0.649 0.701 0.701" style="dashed"];
+	"plenary.nvim" -> "none-ls.nvim" [color="0.649 0.701 0.701" style="dashed"];
+	CursorHold -> "none-ls.nvim" [color="0.649 0.701 0.701"];
 	"mason-lspconfig.nvim" -> "mason.nvim" [color="0.649 0.701 0.701" style="dashed"];
 	"mason.nvim" -> "nvim-lspconfig" [color="0.649 0.701 0.701" style="dashed"];
 	CursorHold -> "nvim-lspconfig" [color="0.649 0.701 0.701"];
+	"nvim-web-devicons" -> "lspsaga.nvim" [color="0.649 0.701 0.701" style="dashed"];
 	"nvim-lspconfig" -> "lspsaga.nvim" [color="0.649 0.701 0.701"];
+	"nvim-lspconfig" -> "neoconf.nvim" [color="0.649 0.701 0.701"];
 	"nvim-lspconfig" -> "lsp_signature.nvim" [color="0.649 0.701 0.701"];
 	"nvim-lspconfig" -> "lualine.nvim" [color="0.649 0.701 0.701"];
 	"nvim-lspconfig" -> "mason.nvim" [color="0.649 0.701 0.701"];
 	"lspsaga.nvim" -> "lualine.nvim" [color="0.649 0.701 0.701"];
 
 	LspAttach -> "neodim" [color="0.649 0.701 0.701"];
+	LspAttach -> "aerial.nvim" [color="0.649 0.701 0.701"];
+	LspAttach -> "glance.nvim" [color="0.649 0.701 0.701"];
+	LspAttach -> "fidget.nvim" [color="0.649 0.701 0.701"];
+	LspAttach -> "lsp-format-modifications.nvim" [color="0.649 0.701 0.701"];
 	"nvim-treesitter" -> "neodim" [color="0.649 0.701 0.701" style="dashed"];
 
-	"self-contained" -> "vim-easy-align" [color="0.649 0.701 0.701"];
 	"self-contained" -> "persisted.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "toggleterm.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "nvim-bufdel" [color="0.649 0.701 0.701"];
+	"self-contained" -> "nvim-bqf" [color="0.649 0.701 0.701"];
+	"fzf" -> "nvim-bqf" [color="0.649 0.701 0.701" style="dashed"];
 	"self-contained" -> "nvim-dap" [color="0.649 0.701 0.701"];
-	"self-contained" -> "nord.nvim" [color="0.649 0.701 0.701"];
-	"self-contained" -> "edge" [color="0.649 0.701 0.701"];
 	"nvim-dap" -> "nvim-dap-ui" [color="0.649 0.701 0.701"];
+	"nvim-nio" -> "nvim-dap-ui" [color="0.649 0.701 0.701" style="dashed"];
+	"nvim-dap" -> "mason-nvim-dap.nvim" [color="0.649 0.701 0.701"];
+	"guihua.lua" -> "go.nvim" [color="0.649 0.701 0.701" style="dashed"];
+	"self-contained" -> "go.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "vim-fugitive" [color="0.649 0.701 0.701"];
-	"self-contained" -> "specs.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "diffview.nvim" [color="0.649 0.701 0.701"];
-	"self-contained" -> "vim-go" [color="0.649 0.701 0.701"];
-	"plenary.nvim" -> "rust-tools.nvim" [color="0.649 0.701 0.701" style="dashed"];
-	"self-contained" -> "rust-tools.nvim" [color="0.649 0.701 0.701"];
+	"self-contained" -> "rustaceanvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "suda.vim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "crates.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "markdown-preview.nvim" [color="0.649 0.701 0.701"];
+	"self-contained" -> "nvim-spectre" [color="0.649 0.701 0.701"];
 	"self-contained" -> "csv.vim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "plenary.nvim" [color="0.649 0.701 0.701"];
-	"plenary.nvim" -> "popup.nvim" [color="0.649 0.701 0.701"];
-	"nvim-web-devicons" -> "popup.nvim" [color="0.649 0.701 0.701"];
-	"popup.nvim" -> "telescope-undo.nvim" [color="0.649 0.701 0.701" style="dashed"];
+	"plenary.nvim" -> "telescope-undo.nvim" [color="0.649 0.701 0.701"];
 	"telescope-undo.nvim" -> "telescope.nvim" [color="0.649 0.701 0.701" style="dashed"];
 	"plenary.nvim" -> "telescope.nvim" [color="0.649 0.701 0.701" style="dashed"];
 	"telescope.nvim" -> "telescope-fzf-native.nvim" [color="0.649 0.701 0.701"];
-	"telescope-fzf-native.nvim" -> "telescope-frecency.nvim" [color="0.649 0.701 0.701"];
+	"telescope-fzf-native.nvim" -> "search.nvim" [color="0.649 0.701 0.701"];
+	"search.nvim" -> "telescope-frecency.nvim" [color="0.649 0.701 0.701"];
 	"telescope-frecency.nvim" -> "telescope-zoxide" [color="0.649 0.701 0.701"];
 	"telescope-zoxide" -> "telescope-live-grep-args.nvim" [color="0.649 0.701 0.701"];
+	"vim-rhubarb" -> "advanced-git-search.nvim" [color="0.649 0.701 0.701" style="dashed"];
+	"telescope-live-grep-args.nvim" -> "advanced-git-search.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "sniprun" [color="0.649 0.701 0.701"];
-	"self-contained" -> "vim-startuptime" [color="0.649 0.701 0.701"];
 	"fzy-lua-native" -> "wilder.nvim" [color="0.649 0.701 0.701" style="dashed"];
 	"self-contained" -> "wilder.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "nvim-tree.lua" [color="0.649 0.701 0.701"];
@@ -166,97 +178,107 @@ digraph plugins_load_seq {
 opt [color="0.650 0.200 1.000"];
 start [color="0.650 0.200 1.000"];
 "self-contained" [color="0.650 0.200 1.000"];
-"nvim-lspconfig" [color="0.408 0.498 1.000"];
-"mason-lspconfig.nvim" [color="0.650 0.200 1.000"];
-"mason.nvim" [color="0.650 0.200 1.000"];
-"Comment.nvim" [color="0.650 0.200 1.000"];
-"which-key.nvim" [color="0.650 0.200 1.000"];
-"nvim-web-devicons" [color="0.650 0.200 1.000"];
-"nord.nvim" [color="0.650 0.200 1.000"];
-"edge" [color="0.650 0.200 1.000"];
-"catppuccin" [color="0.650 0.200 1.000"];
+"advanced-git-search.nvim" [color="0.650 0.200 1.000"];
+"aerial.nvim" [color="0.650 0.200 1.000"];
+"alpha-nvim" [color="0.650 0.200 1.000"];
+"autoclose.nvim" [color="0.650 0.200 1.000"];
 "bigfile.nvim" [color="0.650 0.200 1.000"];
-"nvim-notify" [color="0.650 0.200 1.000"];
-"lspsaga.nvim" [color="0.650 0.200 1.000"];
-"lsp_signature.nvim" [color="0.650 0.200 1.000"];
-"nvim-cmp" [color="0.650 0.200 1.000"];
-"cmp-under-comparator" [color="0.650 0.200 1.000"];
-"LuaSnip" [color="0.650 0.200 1.000"];
-"cmp_luasnip" [color="0.650 0.200 1.000"];
+"bufferline.nvim" [color="0.650 0.200 1.000"];
+"catppuccin" [color="0.650 0.200 1.000"];
+"cmp-buffer" [color="0.650 0.200 1.000"];
+"cmp-latex-symbols" [color="0.650 0.200 1.000"];
 "cmp-nvim-lsp" [color="0.650 0.200 1.000"];
 "cmp-nvim-lua" [color="0.650 0.200 1.000"];
-"cmp-tmux" [color="0.650 0.200 1.000"];
 "cmp-path" [color="0.650 0.200 1.000"];
 "cmp-spell" [color="0.650 0.200 1.000"];
-"cmp-buffer" [color="0.650 0.200 1.000"];
-"cmp-treesitter" [color="0.650 0.200 1.000"];
 "cmp-tabnine (opt)" [color="0.650 0.200 1.000" shape=doubleoctagon];
+"cmp-tmux" [color="0.650 0.200 1.000"];
+"cmp-treesitter" [color="0.650 0.200 1.000"];
+"cmp-under-comparator" [color="0.650 0.200 1.000"];
+"cmp_luasnip" [color="0.650 0.200 1.000"];
 "codeium.nvim (opt)" [color="0.650 0.200 1.000" shape=doubleoctagon];
-"cmp-latex-symbols" [color="0.650 0.200 1.000"];
-"friendly-snippets" [color="0.650 0.200 1.000"];
-"autoclose.nvim" [color="0.650 0.200 1.000"];
-"copilot.lua" [color="0.650 0.200 1.000"];
+"Comment.nvim" [color="0.650 0.200 1.000"];
 "copilot-cmp" [color="0.650 0.200 1.000"];
-"vim-easy-align" [color="0.650 0.200 1.000"];
-"vim-illuminate" [color="0.650 0.200 1.000"];
+"copilot.lua" [color="0.650 0.200 1.000"];
+"crates.nvim" [color="0.650 0.200 1.000"];
+"csv.vim" [color="0.650 0.200 1.000"];
+"diffview.nvim" [color="0.650 0.200 1.000"];
+"dropbar.nvim" [color="0.650 0.200 1.000"];
+"fcitx5.nvim (opt)" [color="0.650 0.200 1.000" shape=doubleoctagon];
+"fidget.nvim" [color="0.650 0.200 1.000"];
+"flash.nvim" [color="0.650 0.200 1.000"];
+"friendly-snippets" [color="0.650 0.200 1.000"];
+"fzf" [color="0.650 0.200 1.000"];
+"fzy-lua-native" [color="0.650 0.200 1.000"];
+"gitsigns.nvim" [color="0.650 0.200 1.000"];
+"glance.nvim" [color="0.650 0.200 1.000"];
+"go.nvim" [color="0.650 0.200 1.000"];
+"guihua.lua" [color="0.650 0.200 1.000"];
+"hop.nvim" [color="0.650 0.200 1.000"];
+"indent-blankline.nvim" [color="0.650 0.200 1.000"];
+"local-highlight.nvim" [color="0.650 0.200 1.000"];
+"lsp-format-modifications.nvim" [color="0.650 0.200 1.000"];
+"lspsaga.nvim" [color="0.650 0.200 1.000"];
+"lsp_signature.nvim" [color="0.650 0.200 1.000"];
+"lualine.nvim" [color="0.650 0.200 1.000"];
+"LuaSnip" [color="0.650 0.200 1.000"];
+"markdown-preview.nvim" [color="0.650 0.200 1.000"];
+"mason-lspconfig.nvim" [color="0.650 0.200 1.000"];
+"mason-null-ls.nvim" [color="0.650 0.200 1.000"];
+"mason-nvim-dap.nvim" [color="0.650 0.200 1.000"];
+"mason.nvim" [color="0.650 0.200 1.000"];
+"mini.align" [color="0.650 0.200 1.000"];
+"neoconf.nvim" [color="0.650 0.200 1.000"];
+"neodim" [color="0.650 0.200 1.000"];
+"neoscroll.nvim" [color="0.650 0.200 1.000"];
+"none-ls.nvim" [color="0.650 0.200 1.000"];
+"nui.nvim (opt)" [color="0.650 0.200 1.000" shape=doubleoctagon];
+"nvim-bqf" [color="0.650 0.200 1.000"];
+"nvim-bufdel" [color="0.650 0.200 1.000"];
+"nvim-cmp" [color="0.650 0.200 1.000"];
+"nvim-dap" [color="0.650 0.200 1.000"];
+"nvim-dap-ui" [color="0.650 0.200 1.000"];
+"nvim-highlight-colors" [color="0.408 0.498 1.000"];
+"nvim-lspconfig" [color="0.408 0.498 1.000"];
+"nvim-nio" [color="0.650 0.200 1.000"];
+"nvim-notify" [color="0.650 0.200 1.000"];
+"nvim-scrollview" [color="0.650 0.200 1.000"];
+"nvim-spectre" [color="0.650 0.200 1.000"];
+"nvim-tree.lua" [color="0.650 0.200 1.000"];
+"nvim-treehopper" [color="0.650 0.200 1.000"];
 "nvim-treesitter" [color="0.650 0.200 1.000"];
 "nvim-treesitter-context" [color="0.650 0.200 1.000"];
 "nvim-treesitter-textobjects" [color="0.650 0.200 1.000"];
-"nvim-ts-rainbow" [color="0.650 0.200 1.000"];
-"nvim-ts-context-commentstring" [color="0.650 0.200 1.000"];
-"nvim-ts-hint-textobject" [color="0.650 0.200 1.000"];
 "nvim-ts-autotag" [color="0.650 0.200 1.000"];
-"vim-matchup" [color="0.650 0.200 1.000"];
-"accelerated-jk.nvim" [color="0.650 0.200 1.000"];
-"clever-f.vim" [color="0.650 0.200 1.000"];
-"vim-cool" [color="0.650 0.200 1.000"];
-"hop.nvim" [color="0.650 0.200 1.000"];
-"neoscroll.nvim" [color="0.650 0.200 1.000"];
-"toggleterm.nvim" [color="0.650 0.200 1.000"];
-"nvim-colorizer.lua" [color="0.650 0.200 1.000"];
-"persisted.nvim" [color="0.650 0.200 1.000"];
-"better-escape.nvim" [color="0.650 0.200 1.000"];
-"nvim-dap" [color="0.650 0.200 1.000"];
-"nvim-dap-ui" [color="0.650 0.200 1.000"];
-"vim-fugitive" [color="0.650 0.200 1.000"];
-"nvim-bufdel" [color="0.650 0.200 1.000"];
-"specs.nvim" [color="0.650 0.200 1.000"];
-"tabout.nvim" [color="0.650 0.200 1.000"];
-"diffview.nvim" [color="0.650 0.200 1.000"];
-"smartyank.nvim" [color="0.650 0.200 1.000"];
-"fcitx5.nvim (opt)" [color="0.650 0.200 1.000" shape=doubleoctagon];
-"vim-go" [color="0.650 0.200 1.000"];
-"rust-tools.nvim" [color="0.650 0.200 1.000"];
-"crates.nvim" [color="0.650 0.200 1.000"];
-"markdown-preview.nvim" [color="0.650 0.200 1.000"];
-"csv.vim" [color="0.650 0.200 1.000"];
-"plenary.nvim" [color="0.650 0.200 1.000"];
-"telescope.nvim" [color="0.650 0.200 1.000"];
-"popup.nvim" [color="0.650 0.200 1.000"];
-"telescope-undo.nvim" [color="0.650 0.200 1.000"];
-"project.nvim" [color="0.650 0.200 1.000"];
-"suda.vim" [color="0.650 0.200 1.000"];
-"telescope-fzf-native.nvim" [color="0.650 0.200 1.000"];
-"telescope-frecency.nvim" [color="0.650 0.200 1.000"];
-"telescope-zoxide" [color="0.650 0.200 1.000"];
-"telescope-live-grep-args.nvim" [color="0.650 0.200 1.000"];
-"sniprun" [color="0.650 0.200 1.000"];
-"trouble.nvim" [color="0.650 0.200 1.000"];
-"vim-startuptime" [color="0.650 0.200 1.000"];
-"wilder.nvim" [color="0.650 0.200 1.000"];
-"neodim" [color="0.650 0.200 1.000"];
-"lualine.nvim" [color="0.650 0.200 1.000"];
-"alpha-nvim" [color="0.650 0.200 1.000"];
-"nvim-tree.lua" [color="0.650 0.200 1.000"];
-"gitsigns.nvim" [color="0.650 0.200 1.000"];
+"nvim-ts-context-commentstring" [color="0.650 0.200 1.000"];
+"nvim-web-devicons" [color="0.650 0.200 1.000"];
 "paint.nvim" [color="0.650 0.200 1.000"];
-"null-ls.nvim" [color="0.650 0.200 1.000"];
-"mason-null-ls.nvim" [color="0.650 0.200 1.000"];
-"indent-blankline.nvim" [color="0.650 0.200 1.000"];
-"bufferline.nvim" [color="0.650 0.200 1.000"];
-"nvim-scrollview" [color="0.650 0.200 1.000"];
-"fidget.nvim" [color="0.650 0.200 1.000"];
-"fzy-lua-native" [color="0.650 0.200 1.000"];
+"persisted.nvim" [color="0.650 0.200 1.000"];
+"plenary.nvim" [color="0.650 0.200 1.000"];
+"project.nvim" [color="0.650 0.200 1.000"];
+"rainbow-delimiters.nvim" [color="0.650 0.200 1.000"];
+"rustaceanvim" [color="0.650 0.200 1.000"];
+"search.nvim" [color="0.650 0.200 1.000"];
+"smart-splits.nvim" [color="0.650 0.200 1.000"];
+"smartyank.nvim" [color="0.650 0.200 1.000"];
+"sniprun" [color="0.650 0.200 1.000"];
+"suda.vim" [color="0.650 0.200 1.000"];
+"telescope-frecency.nvim" [color="0.650 0.200 1.000"];
+"telescope-fzf-native.nvim" [color="0.650 0.200 1.000"];
+"telescope-live-grep-args.nvim" [color="0.650 0.200 1.000"];
+"telescope-undo.nvim" [color="0.650 0.200 1.000"];
+"telescope-zoxide" [color="0.650 0.200 1.000"];
+"telescope.nvim" [color="0.650 0.200 1.000"];
+"todo-comments.nvim" [color="0.650 0.200 1.000"];
+"toggleterm.nvim" [color="0.650 0.200 1.000"];
+"trouble.nvim" [color="0.650 0.200 1.000"];
+"vim-cool" [color="0.650 0.200 1.000"];
+"vim-fugitive" [color="0.650 0.200 1.000"];
+"vim-matchup" [color="0.650 0.200 1.000"];
+"vim-rhubarb" [color="0.650 0.200 1.000"];
+"vim-sleuth" [color="0.650 0.200 1.000"];
+"which-key.nvim" [color="0.650 0.200 1.000"];
+"wilder.nvim" [color="0.650 0.200 1.000"];
 
 BufReadPre [color="0.590 0.273 1.000"];
 BufWinEnter [color="0.590 0.273 1.000"];
