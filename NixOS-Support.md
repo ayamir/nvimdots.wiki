@@ -76,9 +76,9 @@ This is because placing it under `nix`'s control would make it a read-only file,
 This goes against the `nix` ethos in terms of reproducibility, but it is a trade-off for convenience.
 
 If you want more strict management that ensures reproducibility, you can set `programs.neovim.nvimdots.bindLazyLock=true` and place the file under `nix` management.  
-Running `:Lazy restore` restores the version.
+Running `:Lazy restore` restores the plugin versions.
 You will get an error that it is a read-only file, but this can be ignored.
-This will allow for automatic updates by creating the following workflow:
+The following sample workflow updates the plugin version regularly.
 
 <details><summary>sample github workflow</summary>
 
