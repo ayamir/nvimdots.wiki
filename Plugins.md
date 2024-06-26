@@ -2,7 +2,8 @@
 
 The plugins' dependency tree is as follows _(click to enlarge)_:
 
-[![deps-diag](https://github.com/ayamir/nvimdots/assets/50296129/bef16c97-f0f2-4a53-b214-141b8446346e)](https://github.com/ayamir/nvimdots/assets/50296129/bef16c97-f0f2-4a53-b214-141b8446346e)
+[![deps-diag](https://github.com/ayamir/nvimdots/assets/50296129/fda56f7f-85d8-46f9-9c68-71c2ee5da5d4)
+](https://github.com/ayamir/nvimdots/assets/50296129/fda56f7f-85d8-46f9-9c68-71c2ee5da5d4)
 
 - Legend:
 
@@ -238,7 +239,7 @@ start [color="0.650 0.200 1.000"];
 "nvim-cmp" [color="0.650 0.200 1.000"];
 "nvim-dap" [color="0.650 0.200 1.000"];
 "nvim-dap-ui" [color="0.650 0.200 1.000"];
-"nvim-highlight-colors" [color="0.408 0.498 1.000"];
+"nvim-highlight-colors" [color="0.650 0.200 1.000"];
 "nvim-lspconfig" [color="0.408 0.498 1.000"];
 "nvim-nio" [color="0.650 0.200 1.000"];
 "nvim-notify" [color="0.650 0.200 1.000"];
@@ -292,7 +293,6 @@ CursorHold [color="0.590 0.273 1.000"];
 CursorHoldI [color="0.590 0.273 1.000"];
 }
 ```
-
 </details>
 
 ## Scopes
