@@ -1,6 +1,6 @@
 # NixOS Support (via home-manager)
 
-This repository contains the `nixosModule` for [home-manager](https://github.com/nix-community/home-manager) using [flakes](https://nixos.wiki/wiki/Flakes).
+This repository contains the `homeManagerModule` for [home-manager](https://github.com/nix-community/home-manager) using [flakes](https://nixos.wiki/wiki/Flakes).
 No matter which OS you are using, you can use this configuration out of the box, as long as you use home-manager to manage your environment.
 
 ## Prerequisites
@@ -69,16 +69,93 @@ programs.dotnet.dev = {
 }
 ```
 
+## Strict plugin management
+
+By default, `lazy-lock.json` is not shared between machines.
+This is because placing it under `nix`'s control would make it a read-only file, making it difficult to update at will.
+This goes against the `nix` ethos in terms of reproducibility, but it is a trade-off for convenience.
+
+If you want more strict management that ensures reproducibility, you can set `programs.neovim.nvimdots.bindLazyLock=true` and place the file under `nix` management.  
+Running `:Lazy restore` restores the version.
+You will get an error that it is a read-only file, but this can be ignored.
+This will allow for automatic updates by creating the following workflow:
+
+<details><summary>sample github workflow</summary>
+
+```yaml
+name: auto merge upstream
+on:
+  workflow_dispatch: # allows manual triggering
+  schedule:
+    - cron: "0 17 * * 5"
+
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  auto-merge-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: andstor/file-existence-action@v3
+        id: check_lockfile
+        with:
+          files: "lazy-lock.json"
+
+      - name: Merge upstream
+        id: merge-upstream
+        continue-on-error: true
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+          git remote add upstream https://github.com/ayamir/nvimdots.git
+          git fetch upstream
+          git merge upstream/main --allow-unrelated-histories --no-commit --no-ff
+
+          git reset HEAD lazy-lock.json
+
+          git checkout lazy-lock.json
+
+      - uses: rhysd/action-setup-vim@v1
+        if: steps.check_lockfile.outputs.files_exists == 'true'
+        with:
+          neovim: true
+
+      - name: Run lockfile-autoupdate
+        if: steps.check_lockfile.outputs.files_exists == 'true'
+        timeout-minutes: 5
+        run: |
+          ./scripts/install.sh
+          nvim --headless "+Lazy! update" +qa
+          cp -pv "${HOME}/.config/nvim/lazy-lock.json" .
+          git add lazy-lock.json
+
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        if: steps.check_lockfile.outputs.files_exists == 'true' || steps.merge-upstream.outcome == 'success'
+        with:
+          commit_message: "chore: auto merge upstream and update lazy-lock.json"
+          commit_user_name: "github-actions[bot]"
+          commit_user_email: "41898282+github-actions[bot]@users.noreply.github.com"
+          commit_author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+```
+
+</details>
+
 ## Customize your experience (Available Options)
 
-Have a look at [default.nix (selection)](https://github.com/ayamir/nvimdots/blob/3a51040490d56ad9f3272728b92cd72b88540ffd/nixos/neovim/default.nix#L11-L63) for more information.
+Have a look at [default.nix (selection)](https://github.com/ayamir/nvimdots/blob/main/nixos/neovim/default.nix#L11-L63) for more information.
 
 ## FAQ (Frequently Asked Questions)
+
 ### `mason.nvim` cannot build some of the packages or execute those installed binaries
 
 This is because some dependencies are not distributed along with the system - NixOS does not conform to the [Filesystem Hierarchy Standard (FHS)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard), so some ingenuity is required.
 
-This `nixosModules` provides several options to simplify dependency resolution. Nevertheless, you may still use `programs.neovim.extraPackages`, `programs.neovim.extraPython3Packages`, `programs.neovim.extraLuaPackages` provided by home-manager.
+This `homeManagerModule` provides several options to simplify dependency resolution. Nevertheless, you may still use `programs.neovim.extraPackages`, `programs.neovim.extraPython3Packages`, `programs.neovim.extraLuaPackages` provided by home-manager.
 
 - `nvimdots.nix`
 
@@ -99,6 +176,7 @@ This `nixosModules` provides several options to simplify dependency resolution. 
 ### How to add dependencies?
 
 You should include the necessary packages for building this dependency, including `include`, `lib`, and `pkgconfig` requirements, in `programs.neovim.extraDependentPackages`.
+
 - As an example, for runtime dependencies, add the corresponding dependencies to `home.packages` or `programs.neovim.extraPackages`.
 - NOTE: `home.packages` is effective inside the user scope whereas `programs.neovim.extraPackages` is effective inside the entire neovim scope. Some languages may also require the use of wrapper, see below example for details.
 
@@ -136,6 +214,19 @@ You should include the necessary packages for building this dependency, includin
 
 ```
 
+### How to check if a binary can run on NixOS
+
+Contains a verification script.  
+Running script with `nix run github:ayamir/nvimdots#check-linker` that can be used to check `${XDG_DATA_DIR}/nvim/mason/bin` directory (the default on Linux is `XDG_DATA_DIR=~/.local/share`) for missing symlinks.
+If `NVIM_APPNAME` environment variable is set, the script will check `${XDG_DATA_DIR}/${NVIM_APPNAME}/mason/bin` directory instead.
+
+### How to check settings and plugin changes in advance
+
+Contains a minimal shell environment trying `ayamir/nvimdots`.Build the environment with `nix develop github:ayamir/nvimdots`.  
+Since `NVIM_APPNAME=nvimdots` is set, it will not conflict with the existing neovim environment.
+Plugins download to `${XDG_DATA_DIR}/nvimdots`.  
+If you want to try your own settings, after cloning the repository, edit `lua/user` and [nixos/testEnv.nix](https://github.com/ayamir/nvimdots/blob/main/nixos/dotnet/default.nix) and run `nix develop .#default`.
+
 ### Required packages for building `mason.nvim`'s dependent sources (as of 2023/08/19)
 
 This list is incomplete - not all `mason.nvim`'s dependent sources are tracked and included. You can help by adding missing items.
@@ -145,7 +236,7 @@ This list is incomplete - not all `mason.nvim`'s dependent sources are tracked a
 | Go       | -                                                                                | `hunspell`             |
 | PHP      | `php phpPackages.composer`                                                       | -                      |
 | R        | `rWrapper.override { packages = with pkgs.rPackages; [ xml2 lintr roxygen2 ]; }` | -                      |
-| Vala     | `meson` `vala`                                                                 | `vala` `jsonrpc-glib`  |
+| Vala     | `meson` `vala`                                                                   | `vala` `jsonrpc-glib`  |
 
 ### How to check for the list of required dependencies (for `mason.nvim`'s packages)
 
@@ -179,10 +270,9 @@ if vim.fn.executable("dart") == 1 then
 end
 ```
 
-
 ### Something is wrong with the plugin
 
 NixOS (home-manager) creates a symbolic link to a read-only file, so `lazy.nvim` cannot write to the file and cannot manage packages.
-This implementation avoids linking `lazy-lock.json`.     
-Therefore, it is possible that a package newer than `lazy-lock.json` managed by `ayamir/nvimdots` has been installed, and that it does not work because a breaking change has been made in that package.    
-Copy `lazy-lock.json` from `ayamir/nvimdots` to `XDG_CONFIG_HOME/nvim` and start `neovim` again to check if it works.    
+This implementation avoids linking `lazy-lock.json` by default.  
+Therefore, it is possible that a package newer than `lazy-lock.json` managed by `ayamir/nvimdots` has been installed, and that it does not work because a breaking change has been made in that package.  
+Copy `lazy-lock.json` from `ayamir/nvimdots` to `XDG_CONFIG_HOME/nvim` and start `neovim` again to check if it works.
