@@ -4,27 +4,27 @@ This is a Neovim config written in `lua` aiming to provide a base configuration 
 
 ## Use directly
 
-Follow [Wiki: Prerequisites](https://github.com/ayamir/nvimdots/wiki/Prerequisites) to install the required packages.
+Refer to [Wiki: Prerequisites](https://github.com/ayamir/nvimdots/wiki/Prerequisites) to install the required packages.
 
 ## Custom usage
 
-Follow [Wiki: Usage](https://github.com/ayamir/nvimdots/wiki/Usage) to tweak this configuration according to your preferences.
+Consult [Wiki: Usage](https://github.com/ayamir/nvimdots/wiki/Usage) to tweak this configuration to suit your specific needs.
 
-## Plugins installed
+## Included plugins
 
-See [Wiki: Plugins](https://github.com/ayamir/nvimdots/wiki/Plugins) for details.
+Visit [Wiki: Plugins](https://github.com/ayamir/nvimdots/wiki/Plugins) for comprehensive details on the plugins included.
 
 ## Default keybindings
 
-See [Wiki: Keybindings](https://github.com/ayamir/nvimdots/wiki/Keybindings) for details.
+Explore [Wiki: Keybindings](https://github.com/ayamir/nvimdots/wiki/Keybindings) for information on the default keybindings.
 
 ## NixOS Support
 
-See [Wiki: NixOS Support](https://github.com/ayamir/nvimdots/wiki/NixOS-Support) for details.
+Check out [Wiki: NixOS Support](https://github.com/ayamir/nvimdots/wiki/NixOS-Support) for details.
 
 ## FAQ
 
-See [Wiki: Issues](https://github.com/ayamir/nvimdots/wiki/Issues) for details.
+See [Wiki: Issues](https://github.com/ayamir/nvimdots/wiki/Issues) for common queries and solutions.
 
 ## Knowledge Garden
 
@@ -32,4 +32,4 @@ See [Wiki: Knowledge Garden](https://github.com/ayamir/nvimdots/wiki/Knowledge-G
 
 <br/>
 
-Thanks again for using this config!
+Thank you once again for using this configuration!
