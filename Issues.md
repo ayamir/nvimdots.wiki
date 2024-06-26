@@ -1,115 +1,122 @@
-**This page is not frequently updated, so please also check issues opened and closed to find answer.**
+> [!TIP]
+> This page is not frequently updated, so if you can't find anything useful here, please also check the open and closed issues.
 
-## How to uninstall all plugins?
+## What is the procedure for uninstalling all plugins?
 
-`rm -fr ~/.local/share/nvim/site/lazy/*`
+`rm -rf ~/.local/share/nvim/site/lazy/*`
 
-ref: https://github.com/ayamir/nvimdots/discussions/1307#discussioncomment-9869904
+> [!CAUTION]
+> The aforementioned command is exclusively for Unix-like systems. If you are using a different operating system, the most reliable method to determine the path of installed plugins is by typing
+> ```vim
+> :echo stdpath("data")."/site/lazy/*"
+> ```
+> in Neovim.
 
+## Telescope colorscheme preview is not working
 
-## Telescope colorscheme preview not works
+Check out [this comment](https://github.com/ayamir/nvimdots/pull/1085#issuecomment-1833612011).
 
-https://github.com/ayamir/nvimdots/pull/1085#issuecomment-1833612011
+## `nvim-qt` command not showing up
 
-## `nvim-qt` command not showing
-
-`lazy.nvim` will reset `rtp` for better performance. In this case, `nvim-qt`'s rtp got reset, so it's not shown in the command candidate.
-Add `vim.api.nvim_command("set runtimepath+=" .. global.home .. "/path/to/nvim-qt/runtime")` after `require("core.pack")` in `core/init.lua` to add the `nvim-qt` rtp back.
+`lazy.nvim` will reset the `rtp` for better performance. In this case, `nvim-qt`'s rtp got reset, so it's not shown in the command candidate.
+Add `vim.api.nvim_command("set runtimepath+=" .. global.home .. "/path/to/nvim-qt/runtime")` after `require("core.pack")` in `core/init.lua` to add `nvim-qt`'s `rtp` back.
 
 ## Clipboard for WSL2 users
 
-Please refer to [the FAQ](https://github.com/neovim/neovim/wiki/FAQ#how-to-use-the-windows-clipboard-from-wsl) and add `win32yank.exe` to your path.
+Please refer to [the FAQ](https://github.com/neovim/neovim/wiki/FAQ#how-to-use-the-windows-clipboard-from-wsl) and ensure that `win32yank.exe` is added to your `$PATH`. We avoid using `clip.exe` for copying because it does not handle UTF-8 strings correctly. For more details, please see [this issue](https://github.com/ayamir/nvimdots/issues/762).
 
-We don't use `clip.exe` to copy because it can't handle UTF-8 string correctly, details: https://github.com/ayamir/nvimdots/issues/762
+## LSP servers do not start automatically
 
+Please review [this file](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md) to ensure that your directory can be detected as a valid working directory. For example (`gopls`):
 
-## LSP servers don't autostart.
+> Your root directory need a `go.mod` and your `.go` file need to be created
+> first. Then LSP will autostart when you edit `.go` file next time.
 
-Please check [this file](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md) to make sure your directory can be detected as a working directory.
+## How to setup [GitHub Copilot](https://github.com/features/copilot)
 
-For example (gopls):
+First ensure that your GitHub account is registered for Copilot. Then use the `:Copilot auth` command to complete the setup.
 
-Your root directory need a `go.mod` and your `.go` file need to be created
-first. Then LSP will autostart when you edit `.go` file next time.
+> [!WARNING]  
+> If your GitHub account does not have an active Copilot subscription, you may encounter unexpected issues if, for some reason, you have completed the authentication process.
 
-## Copilot setup.
+## How do I add my custom snippets?
 
-Make sure your github account is signed up for [copilot](https://copilot.github.com/).
+> [!TIP]
+> The base configuration includes a verbatim copy of `package.json` from `friendly-snippets` in the `snips` directory. For more advanced usage, please refer to [LuaSnip's documentation](https://github.com/L3MON4D3/LuaSnip/blob/master/DOC.md).
 
-Then use `Copilot auth` command to setup.
+To add your own snippets, follow these steps (assuming you want to add snippets for `golang`):
 
-## Add snippets
+1. Verify the location of the snippet file for your language as defined in `package.json`.
 
-I just copy `friendly-snippets`'s `package.json` to `snips` directory.
+![Example of `go.json` placement](https://raw.githubusercontent.com/ayamir/blog-imgs/main/20211223170133.png)
 
-So you need add your snippets follow these steps:
+2. Create a `snippets/go.json` file and populate it with content similar to this:
 
-1. Check the language's snippet file place defined in `package.json`.
+```bash
+touch snippets/go.json
+```
 
-![go.json place](https://raw.githubusercontent.com/ayamir/blog-imgs/main/20211223170133.png)
+![Example content of `go.json`](https://raw.githubusercontent.com/ayamir/blog-imgs/main/20211223170354.png)
 
-2. So create `snippets/go.json` and fill content like this:
+3. Finally, confirm that your new snippets are working as expected.
 
-`touch snippets/go.json`
+![Result example](https://raw.githubusercontent.com/ayamir/blog-imgs/main/20211223170622.png)
 
-![go.json content](https://raw.githubusercontent.com/ayamir/blog-imgs/main/20211223170354.png)
+## LSP server startup failed
 
-3. Finally, check the new snippets!
+To ensure that the LSPs installed from `npm` operate correctly, it's crucial to use the latest LTS version (e.g., `v16.13.2`).
 
-![result](https://raw.githubusercontent.com/ayamir/blog-imgs/main/20211223170622.png)
+Detailed debugging information can be found in `~/.cache/nvim/lsp.log`.
 
-## LSP server start failed
+To review the most recent error details, you can use `tail ~/.cache/nvim/lsp.log`.
 
-You need to use the latest LTS version (such as `v16.13.2`) to make sure `LSP` installed from `npm` works normally.
+## Breakpoint not reached when debugging C/C++ projects
 
-Relevant debug info is located in `~/.cache/nvim/lsp.log`.
+Ensure that you compile your program with the `-g` flag (or equivalent) enabled to include debugging information.
 
-You can use `tail ~/.cache/nvim/lsp.log` to check latest error info.
+## Change dashboard startup image
 
-## Debug for c/cpp
-
-Make sure first use `g++` or `clang++` with `-g` flag to get executable `a.out` file.
-
-## Change Dashboard Startup Image
-
-set `dashboard_image` in `lua/user/settings.lua`, i.e.:
+Set `dashboard_image` in `lua/user/settings.lua`, i.e.:
 
 ```lua
 settings["dashboard_image"] = {
-	-- your ascii image
+	-- Your ascii image
 }
 ```
 
-## Remove `nvimdots`
+## How to remove `nvimdots`
 
-For *nix:
+- \*nix:
 
-```shell
+```sh
 rm -rf ~/.config/nvim
 rm -rf ~/.local/share/nvim
 ```
 
-For Windows:
+- Windows:
 
-Delete these two folders: `~\AppData\Local\nvim` and `~\AppData\Local\nvim-data`.
+Remove these two folders: `~\AppData\Local\nvim` and `~\AppData\Local\nvim-data`.
 
-## Issues while using clangd (C/C++ LSP)
+> [!TIP]
+> To **completely** uninstall Neovim and delete all associated data, refer to `:h stdpath()` and remove all paths listed there.
 
-Make sure to have the following tool available in `$PATH`
-- clang++
-- clang
-- gcc
-- g++
+## Issues while using [clangd](https://clangd.llvm.org/)
 
-### MacOS/Unix
+Ensure that **at least one** of the following tools is available on your `$PATH` (depending on the language you are using with the server):
+- `clang++`
+- `clang`
+- `gcc`
+- `g++`
 
-For MacOS users, this can often be achieved by installing LLVM (it comes with the whole suite):
+### macOS
+
+For macOS users, you can often achieve this by installing LLVM, which includes the entire suite:
 
 ```shell
 brew install llvm
 ```
 
-If you are using nix-darwin, then add `pkgs.llvm` to `environment.systemPackages`:
+If you are using `nix-darwin`, then add `pkgs.llvm` to `environment.systemPackages`:
 
 <details>
 
@@ -170,7 +177,6 @@ in
   };
 
 }
-
 ```
 
 </details>
