@@ -1,4 +1,5 @@
-> This wiki page lists all educational quality issues or discussions.
+> [!NOTE]  
+> This wiki page catalogues all discussions and issues containing useful information.
 ---
 
 ###  🤿 Deep dive into Neovim
@@ -32,6 +33,8 @@
 ### 🪵 Tree-sitter-related issues
 - [Treesitter highlights broken due to `query: invalid node type`](https://github.com/ayamir/nvimdots/issues/393)
 - [Will Treesitter ever be stable on big files?(Reddit Post)](https://www.reddit.com/r/neovim/comments/1144spy/will_treesitter_ever_be_stable_on_big_files/)
+
+<br/>
 
 ### 🐛 DAP-related issues
 - [How can I use `nvim-dap` to debug C++?](https://github.com/ayamir/nvimdots/discussions/801#discussioncomment-6202846)
