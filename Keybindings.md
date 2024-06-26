@@ -10,6 +10,7 @@ The default **leader** key is `<Space>`.
 
 For `macOS` users, please refer to [this issue](https://github.com/ayamir/nvimdots/issues/344#issuecomment-1333725188) to make `Alt` key work.
 
+Check keybindings at below files:
 - [lua/core/mapping.lua](https://github.com/ayamir/nvimdots/blob/main/lua/core/mapping.lua)
 - [lua/keymap/init.lua](https://github.com/ayamir/nvimdots/blob/main/lua/keymap/init.lua)
 - [lua/keymap/completion.lua](https://github.com/ayamir/nvimdots/blob/main/lua/keymap/completion.lua)
