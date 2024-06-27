@@ -15,6 +15,7 @@ For detailed keybindings and their explanations, check out the following files:
 - [lua/core/mapping.lua](https://github.com/ayamir/nvimdots/blob/main/lua/core/mapping.lua)
 - [lua/keymap/init.lua](https://github.com/ayamir/nvimdots/blob/main/lua/keymap/init.lua)
 - [lua/keymap/completion.lua](https://github.com/ayamir/nvimdots/blob/main/lua/keymap/completion.lua)
+  - [lua/modules/configs/completion/cmp.lua](https://github.com/ayamir/nvimdots/blob/main/lua/modules/configs/completion/cmp.lua) for completion-related keymaps
 - [lua/keymap/editor.lua](https://github.com/ayamir/nvimdots/blob/main/lua/keymap/editor.lua)
 - [lua/keymap/lang.lua](https://github.com/ayamir/nvimdots/blob/main/lua/keymap/lang.lua)
 - [lua/keymap/tool.lua](https://github.com/ayamir/nvimdots/blob/main/lua/keymap/tool.lua)
