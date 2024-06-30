@@ -145,6 +145,28 @@ jobs:
 
 </details>
 
+## Balancing flexibility
+
+You can set `programs.neovim.nvimdots.mergeLazyLock=true`, if you want to allow changes using `lazy.nvim` while still managing versions.
+This option has the following logic:
+
+1. `lazy-lock.json` in the repository is managed as `lazy-lock.fixed.json` in `/nix/store`.
+2. Not existing `lazy-lock.json` under `${XDG_CONFIG_DIR}/nvim`, copy to then. (probably for first time.)
+3. Existing `lazy-lock.json` under then, one of the following will be executed.
+  1. When the hash of `lazy-lock.fixed.json` changes (i.e. when the upstream `lazy-lock.json` is changed),   
+  Creating new `lazy-lock.json` by merged `lazy-lock.fixed.json` to existing `lazy-lock.json` (not managed by `nix`) under then.  
+  In this case, the version in `lazy-lock.fixed.json` takes precedence.
+  This means that plugins that are already managed upstream will have the lazy-lock.fixed.json version prioritized, and new plugins added that haven't yet been pushed upstream will be preserved.
+  2. When the hash of `lazy-lock.fixed.json` no changes (i.e. when the upstream `lazy-lock.json` is not changed),
+  `lazy-lock.json` under `${XDG_CONFIG_DIR}/nvim` is unchanged.  
+  This means that your local changes will be preserved until `lazy-lock.json` is changed upstream.
+  
+If you want to pin the package version in `lazy-lock.json` permanent, push your local `lazy-lock.json` to the your repository.
+
+If you have made local changes but would like to revert to the upstream version, follow these steps:
+1. unlink `${XDG_CONFIG_DIR}/nvim/lazy-lock.fixed.json`
+2. Run `systemctl restart home-manager-<user>.service` (NixOS) or `home-manager generations | head -n1 | awk -F '-> ' '{print $2 "/activate"}'` (standalone home-manager).
+
 ## Customize your experience (Available Options)
 
 Have a look at [default.nix (selection)](https://github.com/ayamir/nvimdots/blob/main/nixos/neovim/default.nix) for more information.
