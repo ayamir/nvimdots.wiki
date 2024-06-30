@@ -165,7 +165,8 @@ If you want to pin the package version in `lazy-lock.json` permanent, push your 
 
 If you have made local changes but would like to revert to the upstream version, follow these steps:
 1. unlink `${XDG_CONFIG_DIR}/nvim/lazy-lock.fixed.json`
-2. Run `systemctl restart home-manager-<user>.service` (NixOS) or `home-manager generations | head -n1 | awk -F '-> ' '{print $2 "/activate"}'` (standalone home-manager).
+2. Run `systemctl restart home-manager-<user>.service` (NixOS) or  
+ `home-manager generations | head -n1 | awk -F '-> ' '{print $2 "/activate"}'` (standalone home-manager).
 
 ## Customize your experience (Available Options)
 
