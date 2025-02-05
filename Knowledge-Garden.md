@@ -38,3 +38,4 @@
 
 ### 🐛 DAP-related issues
 - [How can I use `nvim-dap` to debug C++?](https://github.com/ayamir/nvimdots/discussions/801#discussioncomment-6202846)
+- [Automatically compile files before debugging ](https://github.com/ayamir/nvimdots/commit/a1c76b23aa347e8fce388c644a44e9f73fe5be44)
