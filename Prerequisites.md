@@ -10,7 +10,7 @@ This step is only required if you want to use SSH to clone and update plugins.
 Host github.com
     Hostname github.com
     User git
-    IdentityFile ~/.ssh/id_rsa.pub # your SSH public key file
+    IdentityFile ~/.ssh/id_rsa
 ```
 
 ## Required packages installation for ArchLinux
