@@ -1,4 +1,5 @@
-Welcome to the nvimdots wiki!
+
+Welcome to the nvimdots wiki! Welcome to join the discord server to discuss: https://discord.gg/rE46YdFAUc
 
 This is a Neovim config written in `lua` aiming to provide a base configuration that is easy to use and customize.
 
