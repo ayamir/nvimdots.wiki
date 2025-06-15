@@ -1,5 +1,5 @@
 
-Welcome to the nvimdots wiki! Welcome to join the discord server to discuss: https://discord.gg/rE46YdFAUc
+Welcome to the nvimdots wiki!
 
 This is a Neovim config written in `lua` aiming to provide a base configuration that is easy to use and customize.
 
@@ -34,3 +34,5 @@ See [Wiki: Knowledge Garden](https://github.com/ayamir/nvimdots/wiki/Knowledge-G
 <br/>
 
 Thank you once again for using this configuration!
+
+Welcome to join the discord server to discuss: https://discord.gg/rE46YdFAUc
