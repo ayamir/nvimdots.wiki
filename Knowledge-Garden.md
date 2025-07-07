@@ -27,7 +27,7 @@
     - [Add 3rd party modules to pylsp autocompletion](https://github.com/ayamir/nvimdots/discussions/708#discussioncomment-5945187)
 - misc
     - [How to config language servers like `glsl-analyzer` which is not managed by `mason.nvim`?](https://github.com/ayamir/nvimdots/issues/1149)
-    - [Why do we introduced `server_formatting_block_list`?](#1485)
+    - [Why do we introduced `server_formatting_block_list`?](https://github.com/ayamir/nvimdots/discussions/1485)
 
 <br/>
 
