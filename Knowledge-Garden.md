@@ -21,6 +21,7 @@
     - [How can I clean these error for C++20](https://github.com/ayamir/nvimdots/issues/614)
     - [How to jump to `var` and `struct` definitions using `clangd` via `gd/gD`?](https://github.com/ayamir/nvimdots/discussions/836#discussioncomment-6350284)
     - [How can I modify the clangd.lua to make it support C++ 20?](https://github.com/ayamir/nvimdots/issues/1144)
+    - [C++23 Support of Clangd](https://github.com/ayamir/nvimdots/issues/1487#issuecomment-3096867563)
 - pyright related issues
     - [pyright couldn't resolve submoudle.](https://github.com/ayamir/nvimdots/issues/562#issuecomment-1465083112)
 - pylsp related issues
