@@ -29,6 +29,7 @@
 - misc
     - [How to config language servers like `glsl-analyzer` which is not managed by `mason.nvim`?](https://github.com/ayamir/nvimdots/issues/1149)
     - [Why do we introduced `server_formatting_block_list`?](https://github.com/ayamir/nvimdots/discussions/1485)
+    - ["DocumentURI scheme is not 'file'" in `diffview`](https://github.com/ayamir/nvimdots/issues/1482#event-18269391829)
 
 <br/>
 
