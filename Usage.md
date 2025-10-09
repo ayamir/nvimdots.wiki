@@ -487,7 +487,7 @@ return {
 
 - Add/remove linters and formatters
 
-  Modify `user/settings` -> `settings[null_ls_deps]`, you can find available sources [here](https://github.com/jose-elias-alvarez/null-ls.nvim/tree/main/lua/null-ls/builtins). If you want to change the behavior of a specific `null-ls` source, set the extra arguments in `user/configs/null-ls.lua` -> `sources` table. _(See below for an example)_ Restart `nvim` to install the new `null-ls` sources.
+  Modify `user/settings` -> `settings[null_ls_deps]`, you can find available sources [here](https://github.com/nvimtools/none-ls.nvim/tree/main/lua/null-ls/builtins). If you want to change the behavior of a specific `null-ls` source, set the extra arguments in `user/configs/null-ls.lua` -> `sources` table. _(See below for an example)_ Restart `nvim` to install the new `null-ls` sources.
 
 Example
 
