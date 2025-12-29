@@ -156,7 +156,7 @@ digraph plugins_load_seq {
 	"self-contained" -> "suda.vim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "crates.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "markdown-preview.nvim" [color="0.649 0.701 0.701"];
-	"self-contained" -> "nvim-spectre" [color="0.649 0.701 0.701"];
+	"self-contained" -> "grug-far.nvim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "csv.vim" [color="0.649 0.701 0.701"];
 	"self-contained" -> "plenary.nvim" [color="0.649 0.701 0.701"];
 	"plenary.nvim" -> "telescope-undo.nvim" [color="0.649 0.701 0.701"];
@@ -244,7 +244,7 @@ start [color="0.650 0.200 1.000"];
 "nvim-nio" [color="0.650 0.200 1.000"];
 "nvim-notify" [color="0.650 0.200 1.000"];
 "nvim-scrollview" [color="0.650 0.200 1.000"];
-"nvim-spectre" [color="0.650 0.200 1.000"];
+"grug-far.nvim" [color="0.650 0.200 1.000"];
 "nvim-tree.lua" [color="0.650 0.200 1.000"];
 "nvim-treehopper" [color="0.650 0.200 1.000"];
 "nvim-treesitter" [color="0.650 0.200 1.000"];
@@ -346,7 +346,7 @@ CursorHoldI [color="0.590 0.273 1.000"];
 - **romainl/vim-cool**: auto-clear highlight after search
 - **lambdalisue/suda.vim**: allows one to edit a file with prevledges from an unprivledged session
 - **tpope/vim-sleuth**: automatically adjusts `shiftwidth` and `expandtab` based on current file
-- **nvim-pack/nvim-spectre**: find and replace on project-based
+- **MagicDuck/grug-far.nvim**: find and replace on project-based
 - **mrjones2014/smart-splits.nvim**: combind navigation and resizing of Neovim and terminal multiplexer splits
 - **nvim-treesitter/nvim-treesitter**: super powerful code highlighter
   - **andymass/vim-matchup**: better matchup for `%`
