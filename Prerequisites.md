@@ -79,7 +79,7 @@ Some languages require _parser generator_ support from the `tree-sitter` executa
 
 Depending on the platform, the package name can be `tree-sitter` or `tree-sitter-cli`. If installing one of them has no effect, the other should be used. For example:
 ```shell
-brew install tree-sitter
+brew install tree-sitter-cli
 yarn global add tree-sitter-cli
 cargo install tree-sitter-cli
 ```
